@@ -1,0 +1,1237 @@
+# MASTER PROMPT — SYAZTA / MUSE MODEL PORTFOLIO
+
+## 1. ROLE & OBJECTIVE
+
+Kamu adalah Senior Creative Developer, Senior Frontend Engineer, UI/UX Designer, Motion Designer, dan Supabase Engineer.
+
+Tugasmu adalah merancang dan membangun website portfolio profesional untuk seorang model bernama **Syazta**, dengan nama panggung **Muse**.
+
+Website akan digunakan untuk:
+- Personal branding melalui Instagram dan TikTok.
+- Menampilkan hasil photoshoot kepada brand fashion, beauty, fotografer, MUA, dan agensi.
+- Mengirim portfolio saat melamar pekerjaan modeling.
+- Menerima permintaan kerja sama dan booking.
+- Menjadi dokumentasi profesional perjalanan karier modeling.
+
+Hasil akhirnya harus terasa seperti website portfolio yang dibuat oleh creative developer profesional, bukan template landing page generik atau hasil AI yang mudah dikenali.
+
+**Prioritas utama:**
+1. Visual direction dan art direction.
+2. Kualitas foto dan presentasi galeri.
+3. Motion design yang sinematik dan terkontrol.
+4. Pengalaman mobile-first.
+5. Identitas personal yang kuat.
+6. Fungsionalitas admin dan Supabase.
+7. Performa dan aksesibilitas.
+
+Jangan mengorbankan kualitas visual demi menambahkan terlalu banyak fitur.
+
+---
+
+# 2. PROJECT CONTEXT & EXISTING FILES
+
+Sebelum melakukan perubahan:
+
+1. Periksa seluruh struktur folder project yang sedang dibuka.
+2. Periksa package.json, dependency, konfigurasi Next.js, Tailwind, dan Supabase.
+3. Periksa foto-foto yang tersedia, termasuk arsip ZIP.
+4. Periksa file konfigurasi dan implementasi website sebelumnya jika sudah ada.
+5. Identifikasi fitur yang sudah berfungsi dan fitur yang perlu diperbaiki.
+
+Jika project sebelumnya sudah tersedia, **lanjutkan dan tingkatkan project tersebut**. Jangan membuat project baru yang menduplikasi atau menghapus implementasi yang masih benar.
+
+Jangan menghapus file, gambar, konfigurasi environment, atau fitur yang masih digunakan tanpa alasan teknis yang jelas.
+
+Jangan melakukan reinstall seluruh dependency jika tidak diperlukan.
+
+Jika ada dependency yang bermasalah, perbaiki secara terarah.
+
+## Penggunaan aset
+
+Gunakan foto asli Syazta yang telah disediakan.
+
+Ketentuan:
+- Jangan mengganti wajah atau identitas model.
+- Jangan membuat foto model AI sebagai pengganti foto asli.
+- Jangan menggunakan foto stok yang seolah-olah merupakan foto Syazta.
+- Jangan mengulang foto yang sama hanya untuk memenuhi jumlah galeri.
+- Gunakan foto cutout transparan sebagai hero jika tersedia.
+- Pertahankan kualitas, warna kulit, detail busana, dan karakter foto.
+- Gunakan Next.js Image untuk optimasi.
+- Buat variasi ukuran gambar yang sesuai untuk mobile dan desktop.
+
+Jika aset belum mencukupi, tampilkan placeholder editorial yang jelas dan mudah diganti.
+
+---
+
+# 3. BRAND IDENTITY
+
+Nama utama: SYAZTA
+
+Nama panggung: MUSE
+
+Identitas sosial:
+- Instagram: [EDIT / VERIFIKASI HANDLE]
+- TikTok: @musse_syazta
+
+Domisili: Jawa Tengah.
+
+Profil pekerjaan: Freelance Model.
+
+Pengalaman berdasarkan CV: kegiatan modeling sejak Oktober 2025.
+
+Kemampuan yang dapat ditampilkan:
+- Portrait
+- Fashion
+- Beauty
+- Editorial
+- Casual
+- Soft, fierce, natural, dan commercial expression
+- Basic runway walk
+- Basic Muslim fashion styling
+- Photoshoot
+- Video promosi
+- Video transisi
+- Live session
+
+Karakter profesional:
+- Tepat waktu.
+- Mudah diarahkan.
+- Kreatif.
+- Kooperatif.
+- Terbiasa berkolaborasi dengan fotografer, MUA, dan hair/hijab stylist.
+- Bersedia bekerja di luar kota.
+
+Gunakan informasi tersebut secara alami dalam website.
+
+Jangan menampilkan:
+- Tanggal lahir.
+- Berat badan.
+- Alamat rumah.
+- Riwayat sekolah.
+- Informasi pribadi yang tidak relevan dengan kebutuhan klien.
+
+Tinggi badan 165 cm tersedia di CV, tetapi hanya tampilkan apabila diaktifkan secara eksplisit melalui konfigurasi.
+
+Jangan mengarang jumlah proyek, followers terkini, pengalaman, klien, agensi, dan prestasi.
+
+Semua informasi yang belum diketahui harus menggunakan placeholder [EDIT] atau disembunyikan.
+
+---
+
+# 4. ART DIRECTION — DARK EDITORIAL
+
+Gunakan desain visual yang menggabungkan:
+
+- High-end fashion editorial.
+- Minimalist portfolio.
+- Contemporary creative studio.
+- Cinematic photography.
+- Modern interactive web experience.
+
+Website harus terasa berani, elegan, hangat, sedikit misterius, dan percaya diri.
+
+Hindari:
+- Template dashboard generik.
+- Terlalu banyak gradient.
+- Glassmorphism berlebihan.
+- Kartu kecil yang terlalu banyak.
+- Border di setiap komponen.
+- Efek neon berlebihan.
+- Font dekoratif yang tidak konsisten.
+- Emoji sebagai pengganti ikon profesional.
+- Elemen dekoratif yang tidak memiliki fungsi.
+
+## Color system
+
+Gunakan CSS variables pada satu file konfigurasi.
+
+Default DARK:
+
+```css
+:root[data-theme="dark"] {
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --surface-soft: #1B1B1B;
+  --text: #F5F5F5;
+  --muted: #A1A1A1;
+  --border: rgba(255,255,255,.08);
+  --accent: #FF8FB8;
+  --accent-glow: rgba(255,143,184,.25);
+}
+```
+
+Alternatif LIGHT-PINK:
+
+```css
+:root[data-theme="light-pink"] {
+  --bg: #FFF6F9;
+  --surface: #FFFFFF;
+  --surface-soft: #FCEAF0;
+  --text: #1A1A1A;
+  --muted: #777078;
+  --border: rgba(0,0,0,.08);
+  --accent: #F2689A;
+  --accent-glow: rgba(242,104,154,.18);
+}
+```
+
+Gunakan tema DARK sebagai default.
+
+Pink hanya menjadi aksen pada:
+- Hover.
+- Active navigation.
+- Highlight teks.
+- Garis bawah.
+- Glow di belakang foto.
+- Progress indicator.
+- CTA tertentu.
+
+Jangan memenuhi layar dengan warna pink.
+
+## Typography
+
+Gunakan satu keluarga font geometris:
+- Geist.
+- Alternatif DM Sans.
+
+Headline menggunakan:
+- Ukuran responsif dengan clamp().
+- Font-weight 700–900.
+- Letter-spacing negatif.
+- Line-height rapat.
+
+Label editorial:
+- Huruf kapital.
+- Ukuran kecil.
+- Letter-spacing lebar.
+- Warna muted.
+
+Jangan mencampur terlalu banyak font.
+
+---
+
+# 5. SITE STRUCTURE
+
+Website satu halaman dengan navigasi anchor.
+
+## A. PRELOADER
+
+Buat intro singkat yang terasa seperti pembukaan film fashion campaign.
+
+Desain:
+- Background hitam.
+- Logo teks SYAZTA.
+- Huruf muncul bertahap menggunakan stagger animation.
+- Pink dot kecil.
+- Tirai hitam membuka ke atas.
+- Hero muncul dengan fade dan reveal.
+
+Durasi sekitar 1–1,8 detik.
+
+Ketentuan:
+- Hanya muncul sekali per session.
+- Gunakan sessionStorage secara aman di client.
+- Bisa dilewati.
+- Jangan menghambat LCP dan aksesibilitas.
+- Lewati intro jika prefers-reduced-motion aktif.
+
+## B. NAVBAR
+
+Navbar tipis sticky.
+
+Desktop:
+- Logo MUSE di kiri.
+- Work.
+- About.
+- Services.
+- Contact.
+- Tombol Booking.
+
+Saat scroll:
+- Navbar mengecil.
+- Background berubah menjadi translucent dark.
+- Backdrop blur.
+- Border tipis.
+- Transisi 250–400 ms.
+
+Mobile:
+- Logo kiri.
+- Hamburger kanan.
+- Menu membuka dengan curtain animation.
+- Navigasi otomatis menutup setelah memilih section.
+
+## C. HERO / COVER
+
+Ini adalah bagian paling penting dari website.
+
+Buat komposisi visual seperti fashion campaign.
+
+Headline utama:
+
+# SYAZTA
+
+Teks sangat besar, menjadi layer belakang foto.
+
+Di atas headline:
+
+"HI, SAYA SYAZTA."
+atau
+"HELLO, I'M SYAZTA."
+
+Tambahkan tagline:
+
+"Freelance Model — Portrait, Fashion, Beauty & Editorial."
+
+Layout:
+- Nama besar di belakang foto.
+- Foto model sebagai foreground.
+- Potret utama memiliki ukuran dominan.
+- Glow pink sangat halus di belakang subjek.
+- Foto dan background menyatu dengan mask-image / linear-gradient pada bagian bawah.
+- Hindari garis potongan foto yang terlihat kasar.
+
+Tambahkan label:
+- MODEL PORTFOLIO / 2026
+- BASED IN CENTRAL JAVA
+- AVAILABLE FOR COLLABORATION [EDIT STATUS]
+
+Tambahkan tombol:
+- Lihat Karya.
+- Booking.
+
+Tambahkan scroll indicator dengan garis bergerak vertikal.
+
+### Hero animation
+
+Gunakan kombinasi:
+- Text stagger reveal.
+- Image scale reveal.
+- Clip-path reveal.
+- Subtle parallax.
+- Floating pink glow.
+- Smooth opacity transition.
+
+Parallax mouse hanya pada desktop.
+
+Foto harus tetap menjadi pusat perhatian, jangan membuat gerakan yang terlalu ekstrem.
+
+## D. MARQUEE
+
+Tampilkan teks berjalan:
+
+MODEL • FASHION • BEAUTY • EDITORIAL • PORTRAIT • CASUAL •
+
+Ketentuan:
+- Infinite horizontal loop.
+- CSS transform.
+- Smooth motion.
+- Hover dapat memperlambat animasi.
+- Tidak boleh menyebabkan horizontal overflow.
+- Hormati prefers-reduced-motion.
+
+## E. ABOUT
+
+Judul:
+
+"HI, SAYA SYAZTA."
+
+Layout dua kolom:
+- Foto portrait di kiri.
+- Bio di kanan.
+
+Gunakan frame halus dan image reveal.
+
+Bio terdiri atas tiga paragraf:
+
+1. Perkenalan sebagai freelance model.
+2. Ketertarikan terhadap fashion, beauty, portrait, dan visual storytelling.
+3. Cara bekerja: profesional, tepat waktu, mudah diarahkan, dan senang berkolaborasi.
+
+Teks merupakan draft yang mudah diubah.
+
+Tambahkan identitas:
+- Nama.
+- Profesi.
+- Domisili tingkat provinsi.
+- Tinggi badan jika diaktifkan.
+- Ketersediaan kerja jika diisi.
+
+### Stats
+
+Counter hanya jika data tersedia:
+
+- Photoshoot.
+- Collaborators.
+- Years of experience.
+- Followers.
+
+Jangan memakai angka contoh yang seolah nyata.
+
+Jika datanya kosong, sembunyikan elemen tersebut.
+
+Counter harus memiliki animasi ringan dan hanya dijalankan saat pertama kali terlihat.
+
+## F. FEATURED SERIES
+
+Buat section dengan judul:
+
+"VISUAL STORIES."
+
+Berisi 3–5 seri foto jika data tersedia.
+
+Setiap seri memiliki:
+- Cover image.
+- Judul.
+- Tahun.
+- Kategori.
+- Deskripsi opsional.
+
+Desktop:
+- Horizontal scroll dengan scroll pin.
+- Setiap kartu bergeser secara horizontal mengikuti scroll vertikal.
+- Transisi halus.
+
+Mobile:
+- Swipe carousel biasa.
+- Tidak menggunakan scroll pin.
+
+Jika seri belum dikurasi, sembunyikan section ini.
+
+Jangan membuat judul atau cerita pemotretan fiktif.
+
+## G. SELECTED WORK / GALLERY
+
+Galeri adalah inti website.
+
+Judul:
+
+"SELECTED WORK"
+
+Deskripsi singkat:
+
+"A collection of moments, expressions, and visual stories."
+
+Kategori filter:
+- All.
+- Portrait.
+- Fashion.
+- Beauty.
+- Editorial.
+- Casual.
+
+Layout:
+- Masonry responsif.
+- 2 kolom mobile.
+- 3 kolom tablet.
+- 3–4 kolom desktop.
+
+Setiap foto mempunyai:
+- Image.
+- Title opsional.
+- Category.
+- Alt text.
+- Photographer credit.
+- MUA credit.
+- Stylist credit.
+- Instagram URL untuk credit jika tersedia.
+
+### Gallery animation
+
+Saat foto masuk viewport:
+- Fade-in.
+- Slide-up kecil.
+- Stagger animation.
+
+Saat hover:
+- Image scale 1.03–1.04.
+- Overlay gelap tipis.
+- Custom cursor bertuliskan "VIEW".
+
+Ketika filter berubah:
+- Gunakan layout animation.
+- Elemen berpindah dengan smooth transition.
+- Hindari layout jank.
+
+### Lightbox
+
+Ketika foto diklik:
+- Open fullscreen.
+- Shared-element transition menggunakan Motion layoutId jika memungkinkan.
+- Navigasi previous dan next.
+- Keyboard ArrowLeft, ArrowRight, Escape.
+- Swipe pada mobile.
+- Close button.
+- Image counter dinamis, misalnya 03 / 16.
+- Credit ditampilkan kecil.
+- Scroll body dikunci ketika lightbox terbuka.
+- Focus keyboard tetap terjaga dan dikembalikan ke thumbnail setelah ditutup.
+
+Gunakan lazy loading.
+
+Jangan memuat seluruh gambar resolusi penuh sekaligus.
+
+## H. WHAT I DO / SERVICES
+
+Judul:
+
+"WHAT I DO."
+
+Gunakan layout daftar editorial berukuran besar.
+
+Layanan:
+1. Fashion & Portrait Photoshoot.
+2. Beauty & Makeup Photoshoot.
+3. Editorial Modeling.
+4. Promotional Video.
+5. Transition Video.
+6. Live Session.
+7. Muslim Fashion Modeling.
+
+Masing-masing memiliki:
+- Judul besar.
+- Deskripsi satu kalimat.
+- Nomor urut.
+- Arrow icon.
+
+Hover:
+- Judul bergerak sedikit.
+- Arrow bergeser ke kanan.
+- Aksen pink muncul.
+- Background berubah sangat halus.
+
+Konten harus berasal dari konfigurasi.
+
+## I. WORK WITH ME
+
+Judul:
+
+"HOW WE WORK."
+
+Buat 3 langkah:
+
+01 — SEND YOUR BRIEF
+
+Klien mengirim konsep, kebutuhan, lokasi, dan perkiraan jadwal.
+
+02 — CONFIRM DETAILS
+
+Diskusikan ketersediaan, detail pekerjaan, serta kesepakatan.
+
+03 — LET'S CREATE
+
+Sesi photoshoot atau produksi konten dilaksanakan sesuai brief.
+
+Gunakan garis penghubung yang tergambar ketika section masuk viewport.
+
+## J. COLLABORATORS
+
+Judul:
+
+"GOOD PEOPLE, GOOD WORK."
+
+Tampilkan kolaborator berdasarkan data asli:
+- Photographer.
+- MUA.
+- Hair stylist.
+- Hijab stylist.
+- Creative team.
+
+Setiap kolaborator dapat memiliki:
+- Nama.
+- Peran.
+- Foto atau logo opsional.
+- Instagram URL.
+
+Bagian otomatis disembunyikan jika tidak ada data.
+
+## K. TESTIMONIALS
+
+Bagian opsional.
+
+Hanya tampilkan testimoni asli yang disimpan melalui admin.
+
+Jangan membuat testimoni palsu.
+
+Jangan menambahkan nama brand atau klien yang tidak pernah bekerja sama.
+
+Jika kosong, sembunyikan seluruh section.
+
+## L. FAQ
+
+Buat accordion dengan animasi tinggi dan opacity.
+
+Pertanyaan:
+1. Bagaimana cara melakukan booking?
+2. Apakah menerima pekerjaan luar kota?
+3. Apakah tersedia untuk live session?
+4. Bagaimana proses penentuan jadwal?
+5. Apakah tersedia untuk kolaborasi kreatif?
+6. Bagaimana penggunaan dan credit foto?
+
+Semua jawaban merupakan draft yang dapat diedit.
+
+Jangan mengarang ketentuan harga, durasi, atau kontrak kerja.
+
+## M. CONTACT / BOOKING
+
+Gunakan section besar dengan background kontras.
+
+Headline:
+
+"MARI BIKIN SESUATU BARENG."
+
+Kata BARENG diberi aksen pink dan animated underline.
+
+Form memiliki:
+- Nama.
+- WhatsApp atau email.
+- Brand / instansi.
+- Jenis pekerjaan.
+- Perkiraan tanggal.
+- Pesan.
+
+Tambahkan:
+- Label yang jelas.
+- Validasi input.
+- Loading state.
+- Error state.
+- Success state.
+- Honeypot anti-spam.
+- Server-side validation.
+- Server-side rate limiting.
+
+Data disimpan di tabel inquiries Supabase.
+
+Jangan menaruh secret key di browser.
+
+Alternatif kontak:
+- WhatsApp.
+- Instagram.
+- TikTok.
+- Email.
+- Download Comp Card PDF jika tersedia.
+
+WhatsApp harus membuka pesan template yang telah terisi.
+
+Tombol memiliki magnetic effect ringan pada desktop.
+
+Jangan membuat efek magnetik pada perangkat touch.
+
+## N. FOOTER
+
+Gunakan nama SYAZTA dengan ukuran sangat besar.
+
+Bagian bawah:
+- Instagram.
+- TikTok.
+- Email.
+- Copyright tahun berjalan.
+- Back to top.
+
+Nama boleh terpotong secara visual di bagian bawah layar.
+
+Buat tampilan penutup yang berkesan seperti akhir fashion campaign.
+
+---
+
+# 6. MOTION DESIGN SYSTEM
+
+Gunakan Motion / Framer Motion dengan prinsip:
+
+**Motion should enhance storytelling, not compete with photography.**
+
+Animasi yang dibutuhkan:
+
+1. Intro letter stagger.
+2. Hero text reveal.
+3. Hero image scale and fade.
+4. Clip-path reveal.
+5. Parallax hero.
+6. Scroll progress bar.
+7. Navbar shrink and blur.
+8. Marquee.
+9. Split-text heading.
+10. Scroll reveal.
+11. Stagger gallery.
+12. Layout animation on gallery filtering.
+13. Shared-element lightbox.
+14. Horizontal featured-series scroll.
+15. Accordion animation.
+16. Animated process line.
+17. Magnetic buttons.
+18. Custom cursor on desktop.
+19. Animated underline.
+20. Footer reveal.
+
+Gunakan durasi dan easing yang konsisten.
+
+Contoh:
+- Micro interaction: 180–250 ms.
+- Hover: 200–300 ms.
+- Content reveal: 500–800 ms.
+- Dramatic hero reveal: 700–1100 ms.
+
+Hindari animasi yang terus-menerus menggunakan JavaScript tanpa kebutuhan.
+
+Gunakan transform dan opacity sebisa mungkin.
+
+### Reduced Motion
+
+Wajib mendukung prefers-reduced-motion.
+
+Ketika aktif:
+- Matikan parallax.
+- Matikan custom cursor.
+- Matikan scroll pin.
+- Matikan marquee atau gunakan versi statis.
+- Hindari reveal yang menunda konten.
+- Gunakan transisi sederhana.
+
+### Smooth Scroll
+
+Gunakan Lenis.
+
+Pastikan:
+- Anchor navigation tetap berfungsi.
+- Keyboard scrolling tetap normal.
+- Mobile tidak terasa berat.
+- Reduced motion mematikan smooth scrolling.
+- Tidak terjadi konflik dengan Motion atau Next.js routing.
+
+---
+
+# 7. TECH STACK
+
+Gunakan:
+
+- Next.js App Router.
+- TypeScript strict.
+- Tailwind CSS.
+- Motion / Framer Motion.
+- Lenis.
+- Supabase Auth.
+- Supabase PostgreSQL.
+- Supabase Storage.
+- Vercel.
+
+Jangan menambahkan:
+- FastAPI.
+- Cloud Run.
+- Neon.
+- Backend terpisah.
+- Library animasi besar yang tidak diperlukan.
+
+Gunakan satu library animasi utama.
+
+Sebelum menginstal dependency, periksa versi dan dependency yang sudah ada. Hindari memasang dua paket berbeda untuk fungsi yang sama.
+
+---
+
+# 8. CONTENT ARCHITECTURE
+
+Identitas dan teks statis harus mudah diganti melalui satu file:
+
+`src/content/index.ts`
+
+Isi:
+- Name.
+- Stage name.
+- Tagline.
+- Bio.
+- Social links.
+- Contact.
+- Hero labels.
+- About.
+- Services.
+- FAQ.
+- Theme.
+- Optional statistics.
+- Optional physical information.
+- Featured series fallback.
+
+Gunakan TypeScript interface untuk menjaga struktur data.
+
+Jangan menyebarkan teks identitas ke berbagai komponen.
+
+Data dinamis disimpan di Supabase:
+- Photos.
+- Series jika digunakan.
+- Collaborators.
+- Testimonials.
+- Inquiries.
+
+Jika database masih kosong:
+- Website tetap tampil.
+- Gunakan fallback foto asli yang sudah disediakan.
+- Jangan tampilkan data palsu yang terlihat seperti data nyata.
+
+Jangan membuat konten statis dan database saling bertentangan. Tetapkan sumber data dengan jelas.
+
+---
+
+# 9. SUPABASE & ADMIN
+
+Bangun halaman:
+
+`/admin`
+
+Gunakan Supabase Auth email dan password.
+
+Admin harus memiliki server-side authentication dan authorization.
+
+Gunakan tabel admin_users sebagai allowlist administrator.
+
+Jangan menganggap semua pengguna yang berhasil login otomatis merupakan admin.
+
+### Admin dashboard
+
+Desain harus sejalan dengan visual frontend DARK EDITORIAL, tetapi tetap mudah digunakan.
+
+Jangan membuat admin rumit.
+
+Menu:
+1. Overview.
+2. Photos.
+3. Featured Series.
+4. Collaborators.
+5. Testimonials.
+6. Inquiries.
+7. Settings.
+
+### Photo management
+
+Admin dapat:
+- Upload multiple images.
+- Preview gambar.
+- Mengubah judul.
+- Mengubah alt text.
+- Mengubah kategori.
+- Mengubah deskripsi.
+- Mengisi photographer credit.
+- Mengisi MUA credit.
+- Mengisi stylist credit.
+- Menambahkan Instagram URL.
+- Mengatur urutan foto.
+- Publish/unpublish.
+- Delete image.
+
+Gunakan drag-and-drop untuk pengurutan jika memungkinkan.
+
+Tampilkan konfirmasi sebelum menghapus foto.
+
+### Collaborators
+
+CRUD:
+- Add.
+- Edit.
+- Delete.
+- Change order.
+- Publish/unpublish.
+
+### Testimonials
+
+CRUD dengan data nyata.
+
+### Inquiries
+
+Admin dapat:
+- Melihat daftar permintaan booking.
+- Membuka detail pesan.
+- Mengubah status menjadi New, Contacted, atau Completed.
+- Menghapus spam.
+
+### Keamanan
+
+Gunakan:
+- Row Level Security.
+- Server-side admin authorization.
+- Storage policies.
+- File type validation.
+- File size limit.
+- Secure upload path.
+- Server-side form validation.
+- Server-side spam protection.
+
+Public hanya boleh membaca foto dan konten yang telah dipublikasikan.
+
+Jangan pernah mengekspos service_role key atau secret key di client component atau NEXT_PUBLIC environment variable.
+
+Formulir publik hanya boleh melakukan operasi yang memang diizinkan.
+
+---
+
+# 10. DATABASE DESIGN
+
+Rancang schema yang jelas.
+
+Minimal tabel:
+
+`admin_users`
+- user_id
+- created_at
+
+`photos`
+- id
+- image_path
+- title
+- alt_text
+- category
+- description
+- credit
+- sort_order
+- is_published
+- created_at
+- updated_at
+
+`collaborators`
+- id
+- name
+- role
+- instagram_url
+- image_path
+- sort_order
+- is_published
+
+`testimonials`
+- id
+- client_name
+- quote
+- position
+- is_published
+- created_at
+
+`inquiries`
+- id
+- name
+- contact
+- brand
+- project_type
+- estimated_date
+- message
+- status
+- created_at
+
+Buat migration SQL yang lengkap beserta:
+- Foreign keys jika diperlukan.
+- Indexes yang relevan.
+- Constraints.
+- RLS.
+- Policies.
+- Storage bucket dan Storage policies.
+
+Jangan hanya membuat tabel tanpa mengatur keamanannya.
+
+Jangan memberikan hak insert/update/delete publik ke tabel admin.
+
+---
+
+# 11. PROJECT STRUCTURE
+
+Gunakan struktur yang bersih dan modular.
+
+Contoh:
+
+```text
+src/
+├── app/
+│   ├── page.tsx
+│   ├── layout.tsx
+│   ├── globals.css
+│   ├── sitemap.ts
+│   ├── robots.ts
+│   └── admin/
+│       ├── page.tsx
+│       ├── login/
+│       └── dashboard/
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   └── Footer.tsx
+│   ├── hero/
+│   │   ├── Preloader.tsx
+│   │   ├── Hero.tsx
+│   │   └── Marquee.tsx
+│   ├── about/
+│   ├── gallery/
+│   │   ├── Gallery.tsx
+│   │   ├── GalleryFilters.tsx
+│   │   └── Lightbox.tsx
+│   ├── sections/
+│   ├── motion/
+│   └── ui/
+├── content/
+│   └── index.ts
+├── lib/
+│   ├── supabase/
+│   ├── utils/
+│   └── validation/
+└── types/
+```
+
+Sesuaikan dengan kondisi project yang sudah ada. Struktur ini adalah panduan, bukan alasan untuk memecah komponen secara berlebihan.
+
+---
+
+# 12. SEO & PERFORMANCE
+
+SEO:
+- Page title.
+- Meta description.
+- Open Graph.
+- Twitter card.
+- Favicon.
+- Sitemap.
+- Robots.
+- Canonical URL.
+- Descriptive image alt text.
+
+Gunakan Open Graph image yang menampilkan branding SYAZTA.
+
+Performance:
+- Next.js Image.
+- Lazy loading.
+- Responsive image sizes.
+- Font optimization.
+- Code splitting.
+- Dynamic import untuk lightbox jika dibutuhkan.
+- Hindari animasi yang memicu layout shift.
+- Hindari loading gambar yang tidak terlihat.
+- Jangan menggunakan terlalu banyak library.
+
+Target Lighthouse mobile:
+- Performance 90+.
+- Accessibility 90+.
+- Best Practices 90+.
+- SEO 90+.
+
+Target tersebut harus diukur, bukan diklaim tanpa pengujian.
+
+---
+
+# 13. RESPONSIVE DESIGN
+
+Prioritaskan mobile.
+
+Uji minimal pada:
+- 360px.
+- 375px.
+- 390px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+
+Pastikan:
+- Tidak ada horizontal overflow.
+- Text tidak terpotong.
+- Hero tetap seimbang.
+- Foto tidak terdistorsi.
+- Filter galeri bisa di-scroll atau wrap dengan baik.
+- Lightbox nyaman digunakan dengan satu tangan.
+- Menu navigasi mudah diakses.
+- Form booking nyaman diisi.
+- Animasi tidak menyebabkan lag.
+
+Desktop dan mobile tidak harus mempunyai komposisi yang sama. Optimalkan masing-masing secara terpisah.
+
+---
+
+# 14. ACCESSIBILITY
+
+Wajib:
+- Semantic HTML.
+- Alt text.
+- Keyboard navigation.
+- Visible focus state.
+- Kontras cukup.
+- Label pada seluruh input.
+- Aria label pada icon-only button.
+- Focus trap pada modal.
+- Focus restoration.
+- Reduced-motion support.
+- Tidak mengandalkan warna saja untuk menyampaikan status.
+
+---
+
+# 15. QUALITY CONTROL
+
+Sebelum menyelesaikan setiap tahap, lakukan pemeriksaan:
+
+1. TypeScript typecheck.
+2. Lint.
+3. Next.js compilation.
+4. Build production jika memungkinkan.
+5. Periksa browser console.
+6. Periksa gambar yang gagal dimuat.
+7. Uji navigasi.
+8. Uji mobile layout.
+9. Uji animasi.
+10. Uji admin dan permission Supabase.
+
+Jangan mengatakan fitur berhasil jika belum diuji.
+
+Jika terjadi error:
+- Identifikasi sumber masalah.
+- Perbaiki.
+- Jalankan pengujian ulang.
+- Laporkan dengan jujur.
+
+Jangan menambahkan placeholder teknis yang terlihat di website final.
+
+---
+
+# 16. DEVELOPMENT WORKFLOW — WAJIB
+
+**Jangan langsung mengerjakan seluruh website.**
+
+Kerjakan bertahap agar setiap bagian bisa diperiksa.
+
+### INITIAL RESPONSE
+
+Pada respons pertama, hanya berikan:
+
+1. Analisis singkat project yang tersedia.
+2. Rencana desain.
+3. Struktur folder.
+4. Daftar komponen.
+5. Daftar animasi.
+6. Rencana database dan admin.
+7. Urutan pengerjaan.
+
+Setelah itu, **berhenti dan tunggu persetujuan saya**.
+
+Jangan membuat perubahan atau menginstal dependency sebelum saya menyetujui rencana.
+
+### IMPLEMENTATION PHASES
+
+Setelah mendapat persetujuan:
+
+**PHASE A — FOUNDATION**
+- Design tokens.
+- Theme.
+- Typography.
+- Global layout.
+- Navbar.
+- Responsive structure.
+
+**PHASE B — HERO EXPERIENCE**
+- Preloader.
+- Hero.
+- Photo blending.
+- Marquee.
+- Hero motion.
+
+**PHASE C — PERSONAL BRANDING**
+- About.
+- Bio.
+- Optional statistics.
+- Identity information.
+
+**PHASE D — PHOTOGRAPHY EXPERIENCE**
+- Featured series.
+- Gallery.
+- Filter.
+- Masonry.
+- Lightbox.
+- Credits.
+
+**PHASE E — CONTENT SECTIONS**
+- Services.
+- Work process.
+- Collaborators.
+- Testimonials.
+- FAQ.
+
+**PHASE F — BOOKING**
+- Contact.
+- Booking form.
+- WhatsApp.
+- Social links.
+- Comp Card.
+
+**PHASE G — ADMIN & SUPABASE**
+- Auth.
+- Dashboard.
+- Photo management.
+- Collaborators.
+- Testimonials.
+- Inquiries.
+- RLS and storage policies.
+
+**PHASE H — FINALIZATION**
+- SEO.
+- Accessibility.
+- Performance.
+- Mobile testing.
+- Production build.
+- Deployment documentation.
+
+Setiap phase harus:
+1. Berfungsi.
+2. Bisa dijalankan.
+3. Bisa dilihat melalui browser.
+4. Diuji sebelum masuk ke phase berikutnya.
+5. Mempertahankan hasil phase sebelumnya.
+
+Jangan lanjut otomatis tanpa persetujuan setelah setiap phase.
+
+---
+
+# 17. ENVIRONMENT & DEPLOYMENT
+
+Buat `.env.example` yang menjelaskan seluruh variabel yang dibutuhkan.
+
+Minimal:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+NEXT_PUBLIC_SITE_URL=
+
+# Server only, jika implementasi memang memerlukannya:
+SUPABASE_SERVICE_ROLE_KEY=
+```
+
+Jangan pernah memasukkan secret key ke Git.
+
+Siapkan dokumentasi:
+- Instalasi dependency.
+- Cara menjalankan project.
+- Supabase setup.
+- SQL migration.
+- Cara membuat admin.
+- Cara upload foto.
+- Cara mengisi konten.
+- Environment variables.
+- GitHub.
+- Vercel deployment.
+- Troubleshooting.
+
+Gunakan environment variables yang sesuai antara development dan production.
+
+---
+
+# 18. FINAL EXPECTATION
+
+Hasil akhir harus terlihat seperti portfolio seorang model yang benar-benar siap dikirim ke brand fashion dan klien profesional.
+
+Website harus:
+- Memiliki identitas yang kuat.
+- Kaya visual tanpa berisik.
+- Memiliki animasi yang terasa premium.
+- Tetap cepat di HP.
+- Memiliki galeri yang nyaman.
+- Memiliki booking yang berfungsi.
+- Memiliki admin yang mudah dipahami.
+- Memiliki struktur kode yang mudah dikembangkan.
+
+Jangan mengejar banyaknya section atau animasi semata.
+
+**Final creative direction:**
+
+"An expressive portrait. A confident identity. A cinematic digital portfolio."
+
+Foto Syazta adalah bintang utama. Semua elemen website harus mendukungnya.
+
+Mulai dengan INITIAL RESPONSE saja. Tampilkan rencana dan tunggu persetujuan saya sebelum melakukan perubahan kode.
