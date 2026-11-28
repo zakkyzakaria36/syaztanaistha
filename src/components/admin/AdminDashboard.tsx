@@ -359,10 +359,21 @@ export function AdminDashboard({
   async function saveSiteSettings() {
     setSettingsSaving(true);
     try {
+      // Ensure all required fields are present
+      const completeSettings: SiteContent = {
+        ...settings,
+        // Preserve fields not in the form
+        marqueeKeywords: settings.marqueeKeywords || defaultSiteContent.marqueeKeywords,
+        categories: settings.categories || defaultSiteContent.categories,
+        services: settings.services || defaultSiteContent.services,
+        processSteps: settings.processSteps || defaultSiteContent.processSteps,
+        footerNote: settings.footerNote || defaultSiteContent.footerNote,
+      };
+
       const res = await fetch("/api/admin/settings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: settings }),
+        body: JSON.stringify({ content: completeSettings }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal menyimpan pengaturan.");
@@ -1000,6 +1011,15 @@ export function AdminDashboard({
               <h3 style={{ fontSize: 16, color: "var(--accent)", margin: "0 0 16px" }}>3. Narasi Bio Lengkap (Section About)</h3>
               <div style={{ display: "grid", gap: 14 }}>
                 <div className="field">
+                  <label htmlFor="about-title">Judul Bagian About</label>
+                  <input
+                    id="about-title"
+                    placeholder="Contoh: HI, SAYA SYAZTA."
+                    value={settings.aboutTitle || ""}
+                    onChange={(e) => setSettings({ ...settings, aboutTitle: e.target.value })}
+                  />
+                </div>
+                <div className="field">
                   <label htmlFor="bio-1">Paragraf 1: Perkenalan & Pengalaman</label>
                   <textarea
                     id="bio-1"
@@ -1191,6 +1211,20 @@ export function AdminDashboard({
                     />
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* 6. CATATAN FOOTER */}
+            <div className="admin-panel">
+              <h3 style={{ fontSize: 16, color: "var(--accent)", margin: "0 0 16px" }}>6. Catatan Footer Website</h3>
+              <div className="field">
+                <label htmlFor="footer-note">Teks Footer Note</label>
+                <input
+                  id="footer-note"
+                  placeholder="Contoh: Terbuka untuk kolaborasi kreatif bersama MUA, fotografer..."
+                  value={settings.footerNote || ""}
+                  onChange={(e) => setSettings({ ...settings, footerNote: e.target.value })}
+                />
               </div>
             </div>
 

@@ -37,12 +37,12 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setMousePos({ x: 0, y: 0 })}
       >
-        {/* Subtle Ambient Studio Light (Aksen pink lembut, tidak bocor / abu-abu) */}
+        {/* Subtle Ambient Studio Light - Disable animation on mobile for performance */}
         <motion.div
           className="hero-glow"
           aria-hidden="true"
           animate={
-            reduce
+            reduce || (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches)
               ? undefined
               : {
                   scale: [1, 1.08, 1],
@@ -93,7 +93,7 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
           </div>
         </motion.div>
 
-        {/* Hero Portrait: Cutout Model Dominan, Terang & Proporsional */}
+        {/* Hero Portrait: Cutout Model Dominan, Terang & Proporsional - Optimized loading */}
         <motion.div
           className="hero-portrait"
           initial={reduce ? false : { opacity: 0, scale: 0.95 }}
@@ -115,8 +115,11 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
               alt="Syazta — Freelance Model High Fashion Editorial Portfolio"
               fill
               priority
+              quality={90}
               sizes="(max-width: 768px) 90vw, 52vw"
               className="hero-image"
+              placeholder="blur"
+              blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
             />
           </div>
         </motion.div>
