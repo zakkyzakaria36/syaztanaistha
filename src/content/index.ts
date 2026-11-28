@@ -6,10 +6,10 @@ import type { PortfolioImage, SiteContent } from "@/types/portfolio";
  * agar perubahan teks tidak memicu konflik dengan sistem admin.
  */
 export const siteContent: SiteContent = {
-  name: "SYAZTA NAISTHA PUTRI VIANICA",
+  name: "SYAZTA NAISTHAPUTRI VIANICA",
   stageName: "MUSE MODEL",
-  role: "MUSE MAKEUP & FREELANCE MODEL · BEAUTY, BRIDAL, FASHION & EDITORIAL",
-  label: "PORTOFOLIO MODEL / 2026",
+  role: "FREELANCE MODEL",
+  label: "MUSE MODEL PORTFOLIO / 2026",
   greeting: "HI, SAYA SYAZTA.",
   tagline: "Muse Makeup & Freelance Model — Menghidupkan Visi Kreator Jadi Karya Visual Nyata.",
   intro: "Menjadi sumber inspirasi sekaligus kanvas ekspresi bagi para MUA, fotografer, hairstylist, dan desainer untuk menghasilkan karya visual yang bercerita.",

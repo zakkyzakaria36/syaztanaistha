@@ -28,7 +28,7 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
     <section className="hero shell" id="top" aria-labelledby="hero-title">
       {/* Editorial Meta Bar: Ringkas & rapi di semua ukuran layar */}
       <div className="hero-meta">
-        <span className="hero-meta-item">PORTOFOLIO MODEL / 2026</span>
+        <span className="hero-meta-item">{content.label}</span>
         <span className="hero-meta-item">JAWA TENGAH (SIAP LUAR KOTA)</span>
         <span className="hero-meta-item">TERBUKA UNTUK KOLABORASI</span>
       </div>
@@ -72,14 +72,15 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
 
           {/* 2. Main Display Name */}
           <h1 id="hero-title" className="hero-headline">
-            SYAZTA
+            {content.name}
           </h1>
 
           {/* 3. Role & Categories */}
           <div className="hero-role-category">
-            <span className="hero-role-pill">Freelance Model</span>
-            <span className="hero-category-list">FASHION · BEAUTY · PORTRAIT · EDITORIAL</span>
+            <span className="hero-role-pill">{content.role}</span>
+            <span className="hero-category-list">Fashion · Beauty · Portrait · Editorial</span>
           </div>
+          <p className="hero-services-list">Photoshoot · Video Promosi · Live Session</p>
 
           {/* 4. Short Introduction */}
           <p className="hero-intro">
