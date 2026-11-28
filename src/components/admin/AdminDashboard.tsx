@@ -359,29 +359,51 @@ export function AdminDashboard({
   async function saveSiteSettings() {
     setSettingsSaving(true);
     try {
-      // Ensure all required fields from SiteContent type are present
-      // Compare with type definition to ensure completeness
+      // Merge dengan defaultSiteContent untuk field yang belum diisi form
+      // Gunakan nullish coalescing agar nilai kosong yang valid (string kosong) tetap tersimpan
       const completeSettings: SiteContent = {
-        // Basic identity fields (in form)
-        name: settings.name || defaultSiteContent.name,
-        stageName: settings.stageName || defaultSiteContent.stageName,
-        role: settings.role || defaultSiteContent.role,
-        label: settings.label || defaultSiteContent.label,
-        greeting: settings.greeting || defaultSiteContent.greeting,
-        tagline: settings.tagline || defaultSiteContent.tagline,
-        intro: settings.intro || defaultSiteContent.intro,
-        aboutTitle: settings.aboutTitle || defaultSiteContent.aboutTitle,
-        aboutBio: settings.aboutBio || defaultSiteContent.aboutBio,
-        stats: settings.stats || defaultSiteContent.stats,
-        contact: settings.contact || defaultSiteContent.contact,
-        
-        // Array/object fields not in form - preserve from existing or default
-        marqueeKeywords: settings.marqueeKeywords || defaultSiteContent.marqueeKeywords,
-        categories: settings.categories || defaultSiteContent.categories,
-        services: settings.services || defaultSiteContent.services,
-        processSteps: settings.processSteps || defaultSiteContent.processSteps,
-        faqs: settings.faqs || defaultSiteContent.faqs,
-        footerNote: settings.footerNote || defaultSiteContent.footerNote,
+        // Field identitas — ambil dari state, fallback ke default hanya jika undefined
+        name: settings.name ?? defaultSiteContent.name,
+        stageName: settings.stageName ?? defaultSiteContent.stageName,
+        role: settings.role ?? defaultSiteContent.role,
+        label: settings.label ?? defaultSiteContent.label,
+        greeting: settings.greeting ?? defaultSiteContent.greeting,
+        tagline: settings.tagline ?? defaultSiteContent.tagline,
+        intro: settings.intro ?? defaultSiteContent.intro,
+        aboutTitle: settings.aboutTitle ?? defaultSiteContent.aboutTitle,
+        aboutBio: Array.isArray(settings.aboutBio) && settings.aboutBio.length > 0
+          ? settings.aboutBio
+          : defaultSiteContent.aboutBio,
+        stats: {
+          height: settings.stats?.height ?? defaultSiteContent.stats.height,
+          location: settings.stats?.location ?? defaultSiteContent.stats.location,
+          availability: settings.stats?.availability ?? defaultSiteContent.stats.availability,
+        },
+        contact: {
+          whatsappNumber: settings.contact?.whatsappNumber ?? defaultSiteContent.contact.whatsappNumber,
+          whatsappMessage: settings.contact?.whatsappMessage ?? defaultSiteContent.contact.whatsappMessage,
+          email: settings.contact?.email ?? defaultSiteContent.contact.email,
+          instagramHandle: settings.contact?.instagramHandle ?? defaultSiteContent.contact.instagramHandle,
+          tiktokHandle: settings.contact?.tiktokHandle ?? defaultSiteContent.contact.tiktokHandle,
+          compCardPath: settings.contact?.compCardPath ?? defaultSiteContent.contact.compCardPath,
+        },
+        // Field array — pertahankan nilai dari state, fallback ke default jika kosong/undefined
+        marqueeKeywords: Array.isArray(settings.marqueeKeywords) && settings.marqueeKeywords.length > 0
+          ? settings.marqueeKeywords
+          : defaultSiteContent.marqueeKeywords,
+        categories: Array.isArray(settings.categories) && settings.categories.length > 0
+          ? settings.categories
+          : defaultSiteContent.categories,
+        services: Array.isArray(settings.services) && settings.services.length > 0
+          ? settings.services
+          : defaultSiteContent.services,
+        processSteps: Array.isArray(settings.processSteps) && settings.processSteps.length > 0
+          ? settings.processSteps
+          : defaultSiteContent.processSteps,
+        faqs: Array.isArray(settings.faqs)
+          ? settings.faqs
+          : defaultSiteContent.faqs,
+        footerNote: settings.footerNote ?? defaultSiteContent.footerNote,
       };
 
       const res = await fetch("/api/admin/settings", {
@@ -389,8 +411,18 @@ export function AdminDashboard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content: completeSettings }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Gagal menyimpan pengaturan.");
+
+      let data: { error?: string; message?: string } = {};
+      try {
+        data = await res.json();
+      } catch {
+        // response bukan JSON
+      }
+
+      if (!res.ok) {
+        throw new Error(data.error || `Server error ${res.status}`);
+      }
+
       notify(data.message || "Pengaturan profil & konten website berhasil disimpan!");
       router.refresh();
     } catch (err) {
