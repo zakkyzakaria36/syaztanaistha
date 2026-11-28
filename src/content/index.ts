@@ -6,7 +6,7 @@ import type { PortfolioImage, SiteContent } from "@/types/portfolio";
  * agar perubahan teks tidak memicu konflik dengan sistem admin.
  */
 export const siteContent: SiteContent = {
-  name: "SYAZTA NAISTHAPUTRI VIANICA",
+  name: "SYAZTA NAISTHA PUTRI VIANICA",
   stageName: "MUSE MODEL",
   role: "FREELANCE MODEL",
   label: "MUSE MODEL PORTFOLIO / 2026",

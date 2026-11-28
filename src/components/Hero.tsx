@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { siteContent as defaultContent } from "@/content";
 import type { SiteContent } from "@/types/portfolio";
 
@@ -28,7 +28,6 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
     <section className="hero shell" id="top" aria-labelledby="hero-title">
       {/* Editorial Meta Bar: Ringkas & rapi di semua ukuran layar */}
       <div className="hero-meta">
-        <span className="hero-meta-item">{content.label}</span>
         <span className="hero-meta-item">JAWA TENGAH (SIAP LUAR KOTA)</span>
         <span className="hero-meta-item">TERBUKA UNTUK KOLABORASI</span>
       </div>
@@ -64,23 +63,19 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
           animate={reduce ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* 1. Small Greeting */}
-          <div className="hero-greeting-badge">
-            <Sparkles size={13} />
-            <span>HI, SAYA SYAZTA.</span>
-          </div>
+          {/* 1. Project Label */}
+          <div className="hero-eyebrow">{content.label}</div>
 
           {/* 2. Main Display Name */}
           <h1 id="hero-title" className="hero-headline">
             {content.name}
           </h1>
 
-          {/* 3. Role & Categories */}
+          {/* 3. Categories & Services */}
           <div className="hero-role-category">
-            <span className="hero-role-pill">{content.role}</span>
             <span className="hero-category-list">Fashion · Beauty · Portrait · Editorial</span>
+            <span className="hero-services-list">Photoshoot · Video Promosi · Live Session</span>
           </div>
-          <p className="hero-services-list">Photoshoot · Video Promosi · Live Session</p>
 
           {/* 4. Short Introduction */}
           <p className="hero-intro">
