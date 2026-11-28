@@ -1,25 +1,26 @@
-import { siteContent } from "@/content";
+import { siteContent as defaultContent } from "@/content";
+import type { SiteContent } from "@/types/portfolio";
 import { Reveal } from "@/components/Reveal";
 
-export function WorkProcess() {
+export function WorkProcess({ content = defaultContent }: { content?: SiteContent }) {
   return (
     <section className="section process-section" id="process" aria-labelledby="process-title">
       <div className="shell">
         <Reveal className="section-heading-row">
           <div>
-            <p className="eyebrow">SEAMLESS COLLABORATION</p>
+            <p className="eyebrow">ALUR KERJA SAMA</p>
             <h2 id="process-title">
-              HOW WE WORK<span className="accent font-display">.</span>
+              CARA KITA BERKOLABORASI<span className="accent font-display">.</span>
             </h2>
           </div>
           <p className="section-aside">
-            Tiga langkah terstruktur untuk memastikan setiap sesi foto dan produksi berjalan lancar.
+            Tiga langkah mudah untuk memastikan setiap sesi pemotretan dan produksi konten berjalan lancar dari awal hingga selesai.
           </p>
         </Reveal>
 
         <div className="process-grid">
-          {siteContent.processSteps.map((step, index) => (
-            <Reveal key={step.step} delay={index * 0.08}>
+          {content.processSteps.map((step, index) => (
+            <Reveal key={step.step || index} delay={index * 0.08}>
               <div className="process-card">
                 <span className="process-step-num font-display">{step.step} — STEP</span>
                 <h3>{step.title}</h3>

@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { siteContent } from "@/content";
+import { siteContent as defaultContent } from "@/content";
+import type { SiteContent } from "@/types/portfolio";
 import { Reveal } from "@/components/Reveal";
 
-export function FAQ() {
+export function FAQ({ content = defaultContent }: { content?: SiteContent }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   function toggle(index: number) {
@@ -17,18 +18,18 @@ export function FAQ() {
     <section className="section shell faq-section" id="faq" aria-labelledby="faq-title">
       <Reveal className="section-heading-row">
         <div>
-          <p className="eyebrow">COMMONLY ASKED</p>
+          <p className="eyebrow">INFORMASI & BANTUAN</p>
           <h2 id="faq-title">
-            FREQUENTLY ASKED QUESTIONS<span className="accent font-display">.</span>
+            PERTANYAAN UMUM (FAQ)<span className="accent font-display">.</span>
           </h2>
         </div>
         <p className="section-aside">
-          Informasi seputar ketersediaan jadwal, prosedur booking, kolaborasi, dan penggunaan credit foto.
+          Hal-hal yang sering ditanyakan seputar booking jadwal, sesi muse makeup, pemotretan luar kota, dan ketentuan kolaborasi.
         </p>
       </Reveal>
 
       <div className="faq-list">
-        {siteContent.faqs.map((faq, index) => {
+        {content.faqs.map((faq, index) => {
           const isOpen = openIndex === index;
           return (
             <Reveal key={index} delay={index * 0.04}>

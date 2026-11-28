@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { siteContent } from "@/content";
+import { siteContent as defaultContent } from "@/content";
+import type { SiteContent } from "@/types/portfolio";
 
-export function Footer() {
+export function Footer({ content = defaultContent }: { content?: SiteContent }) {
   const currentYear = new Date().getFullYear();
 
   function scrollToTop() {
@@ -14,39 +15,38 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell">
-        {/* Very Big Closing Name */}
         <div className="footer-big-name" aria-hidden="true">
-          {siteContent.name}
+          {content.name}
         </div>
 
         <div className="footer-bottom-row">
           <div>
             <Link href="#top" className="wordmark">
-              <span>{siteContent.name}</span>
+              <span>{content.name}</span>
               <span className="dot">.</span>
-              <span className="wordmark-stage">{siteContent.stageName}</span>
+              <span className="wordmark-stage">{content.stageName}</span>
             </Link>
             <p style={{ color: "var(--muted)", fontSize: 12, margin: "6px 0 0" }}>
-              {siteContent.footerNote}
+              {content.footerNote}
             </p>
           </div>
 
           <div className="footer-socials">
             <a
-              href={`https://www.instagram.com/${siteContent.contact.instagramHandle}/`}
+              href={`https://www.instagram.com/${content.contact.instagramHandle}/`}
               target="_blank"
               rel="noreferrer"
             >
               Instagram <ArrowUpRight size={13} />
             </a>
             <a
-              href={`https://www.tiktok.com/@${siteContent.contact.tiktokHandle}`}
+              href={`https://www.tiktok.com/@${content.contact.tiktokHandle}`}
               target="_blank"
               rel="noreferrer"
             >
               TikTok <ArrowUpRight size={13} />
             </a>
-            <a href={`mailto:${siteContent.contact.email}`}>
+            <a href={`mailto:${content.contact.email}`}>
               Email <ArrowUpRight size={13} />
             </a>
             <button
@@ -62,7 +62,7 @@ export function Footer() {
         </div>
 
         <div style={{ marginTop: 24, fontSize: 11, color: "#666", textAlign: "center" }}>
-          © {currentYear} {siteContent.name} ({siteContent.stageName}). All rights reserved.
+          © {currentYear} {content.name} ({content.stageName}). All rights reserved.
         </div>
       </div>
     </footer>

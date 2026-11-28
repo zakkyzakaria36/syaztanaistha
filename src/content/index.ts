@@ -6,125 +6,120 @@ import type { PortfolioImage, SiteContent } from "@/types/portfolio";
  * agar perubahan teks tidak memicu konflik dengan sistem admin.
  */
 export const siteContent: SiteContent = {
-  name: "SYAZTA",
-  stageName: "MUSE",
-  role: "FREELANCE MODEL · PORTRAIT, FASHION, BEAUTY & EDITORIAL",
-  label: "MODEL PORTFOLIO / 2026",
+  name: "SYAZTA NAISTHA PUTRI VIANICA",
+  stageName: "MUSE MODEL",
+  role: "MUSE MAKEUP & FREELANCE MODEL · BEAUTY, BRIDAL, FASHION & EDITORIAL",
+  label: "PORTOFOLIO MODEL / 2026",
   greeting: "HI, SAYA SYAZTA.",
-  tagline: "Freelance Model — Portrait, Fashion, Beauty & Editorial.",
-  intro: "Menghadirkan karakter, keanggunan, dan emosi yang kuat di setiap frame.",
+  tagline: "Muse Makeup & Freelance Model — Menghidupkan Visi Kreator Jadi Karya Visual Nyata.",
+  intro: "Menjadi sumber inspirasi sekaligus kanvas ekspresi bagi para MUA, fotografer, hairstylist, dan desainer untuk menghasilkan karya visual yang bercerita.",
   aboutTitle: "HI, SAYA SYAZTA.",
   aboutBio: [
-    "Saya adalah seorang freelance model yang berbasis di Jawa Tengah dengan nama panggung Muse. Aktif berkarya di dunia modeling sejak Oktober 2025, saya mendedikasikan diri untuk menghidupkan setiap konsep visual menjadi karya yang bercerita.",
-    "Bagi saya, modeling lebih dari sekadar berpose di depan kamera—ini tentang menyelami mood busana, memahami visi fotografer, dan memancarkan ekspresi yang autentik: dari sentuhan lembut beauty portrait hingga karakter berani high fashion editorial.",
-    "Sebagai mitra kerja, saya menjunjung tinggi profesionalisme: tepat waktu, komunikatif, mudah diarahkan, dan sangat menikmati kolaborasi kreatif bersama brand, fotografer, MUA, serta stylist. Saya juga terbuka untuk project pemotretan di luar kota."
+    "Halo! Saya Syazta Naistha Putri Vianica, biasa disapa Syazta. Saya mendedikasikan diri sebagai Muse Model dan Freelance Model yang berbasis di Jawa Tengah, dan siap berkolaborasi untuk proyek pemotretan ke berbagai kota di Indonesia.",
+    "Sebagai seorang Muse Model, peran saya lebih dari sekadar berpose di depan kamera—saya hadir sebagai sumber inspirasi sekaligus subjek karya bagi para kreator: Makeup Artist (MUA), hairstylist, fotografer, serta desainer busana. Fokus utama saya adalah menonjolkan kehalusan detail tata rias (muse makeup), mempertegas karakter pakaian, dan mewujudkan konsep visual kreatif menjadi konten foto maupun video yang memikat audiens.",
+    "Profesional, tepat waktu, komunikatif, dan ekspresif dalam berbagai mood. Mulai dari kelembutan beauty portrait, pesona adat bridal, tampilan kampanye fashion, hingga konten transisi video yang interaktif untuk media sosial—mari berkolaborasi dan ciptakan karya berkesan bersama saya!"
   ],
   stats: {
     height: "165 cm",
     location: "Jawa Tengah (Siap Luar Kota)",
-    availability: "Available for Collaboration",
+    availability: "Terbuka untuk Kolaborasi",
   },
   marqueeKeywords: [
-    "MODEL",
+    "MUSE MODEL",
+    "MUSE MAKEUP",
+    "BEAUTY SHOOT",
+    "BRIDAL LOOK",
     "FASHION",
-    "BEAUTY",
     "EDITORIAL",
-    "PORTRAIT",
-    "CASUAL",
+    "TRANSITION VIDEO",
     "COMMERCIAL",
-    "RUNWAY",
-    "CAMPAIGN"
+    "CREATIVE COLLABORATION"
   ],
   categories: ["All", "Portrait", "Fashion", "Beauty", "Editorial", "Casual"],
   services: [
     {
       number: "01",
-      title: "Fashion & Portrait Photoshoot",
-      description: "Sesi foto lookbook, catalog, brand campaign, dan portrait berkarakter kuat dengan ekspresi adaptif."
+      title: "Muse Makeup & Beauty Shoot",
+      description: "Menjadi model riasan utama untuk MUA dan brand kecantikan. Menonjolkan detail complexion, riasan mata, tata rias bridal/pengantin, hingga look artistik dengan ekspresi yang menawan."
     },
     {
       number: "02",
-      title: "Beauty & Makeup Photoshoot",
-      description: "Close-up portrait untuk produk kosmetik, skincare, tata rias bridal, dan kreasi artistik MUA."
+      title: "Fashion & Lookbook Campaign",
+      description: "Sesi foto katalog busana, peluncuran koleksi baru desainer, dan kampanye brand fashion dengan penjiwaan busana yang berkelas dan proporsional."
     },
     {
       number: "03",
-      title: "Editorial Modeling",
-      description: "Eksplorasi konsep konseptual berani, busana avant-garde, dan visual storytelling majalah fashion."
+      title: "Editorial & Conceptual Shoot",
+      description: "Eksplorasi seni visual tingkat tinggi, tata busana avant-garde, dan visual storytelling yang berani untuk portofolio kreator dan editorial majalah."
     },
     {
       number: "04",
-      title: "Promotional Video",
-      description: "Video campaign visual, iklan produk, dan konten bergerak dengan penyampaian dinamis."
+      title: "Konten Video & Transisi Estetik",
+      description: "Pembuatan video transisi makeup before-after, fashion reel dinamis, dan konten bergerak bernilai engagement tinggi untuk Instagram Reels & TikTok."
     },
     {
       number: "05",
-      title: "Transition Video",
-      description: "Konten transisi estetik bergaya editorial untuk engagement tinggi di Instagram Reels dan TikTok."
+      title: "Muslim Wear & Modest Styling",
+      description: "Modeling busana muslimah modern, styling hijab, dan koleksi modest wear dengan gestur santun, anggun, dan mempesona."
     },
     {
       number: "06",
-      title: "Live Session",
-      description: "Live streaming interaktif untuk peluncuran produk fashion, review busana, dan sesi brand live."
-    },
-    {
-      number: "07",
-      title: "Muslim Fashion Modeling",
-      description: "Modeling busana muslimah elegan, modest wear styling, hijab shoot dengan gestur santun dan anggun."
+      title: "Live Streaming & Brand Host",
+      description: "Sesi live shopping interaktif untuk brand fashion & kosmetik, live try-on busana, review produk, dan interaksi hangat bersama calon pembeli."
     }
   ],
   processSteps: [
     {
       step: "01",
-      title: "Send Your Brief",
-      description: "Klien mengirimkan konsep moodboard, kebutuhan visual, lokasi pemotretan, dan perkiraan tanggal pelaksanaan."
+      title: "Kirimkan Ide & Moodboard",
+      description: "Ceritakan konsep visualmu! Kirimkan referensi tema, kebutuhan riasan/busana, estimasi tanggal, dan lokasi photoshoot."
     },
     {
       step: "02",
-      title: "Confirm Details",
-      description: "Kami mendiskusikan ketersediaan jadwal, rincian teknis busana/MUA, serta kesepakatan kerja sama."
+      title: "Diskusi & Penyelarasan Konsep",
+      description: "Kita diskusikan kecocokan jadwal, rincian teknis, dan mood arahan pose agar eksekusi di hari pemotretan tepat sesuai visi kreator."
     },
     {
       step: "03",
-      title: "Let's Create",
-      description: "Sesi photoshoot atau produksi video dieksekusi dengan profesional, tepat waktu, dan hasil optimal."
+      title: "Eksekusi & Ciptakan Karya",
+      description: "Sesi photoshoot atau pembuatan konten video dieksekusi secara profesional, on-time, komunikatif, dan penuh energi positif."
     }
   ],
   faqs: [
     {
-      question: "Bagaimana cara melakukan booking?",
-      answer: "Anda dapat mengisi formulir booking di website ini atau langsung menghubungi via WhatsApp dengan melampirkan konsep brief, tanggal, dan lokasi proyek."
+      question: "Bagaimana cara booking jadwal sesi shoot?",
+      answer: "Sangat mudah! Kamu bisa langsung mengisi formulir di website ini atau chat WhatsApp dengan menyertakan konsep singkat, tanggal, dan lokasi pemotretan."
     },
     {
-      question: "Apakah menerima pekerjaan luar kota?",
-      answer: "Ya, saya sangat terbuka untuk pekerjaan dan pemotretan di luar kota dengan akomodasi dan transportasi yang disepakati bersama."
+      question: "Apakah Syazta bersedia untuk pekerjaan di luar kota?",
+      answer: "Tentu saja! Saya sangat terbuka untuk project pemotretan, seminar MUA, dan event di luar kota dengan akomodasi dan transportasi yang disepakati bersama."
     },
     {
-      question: "Apakah tersedia untuk live session?",
-      answer: "Tentu. Saya siap berpartisipasi dalam live stream shopping, live review produk fashion/beauty, maupun sesi interaktif brand."
+      question: "Apakah tersedia untuk sesi Muse Makeup (MUA)?",
+      answer: "Ya, ini adalah salah satu keahlian utama saya. Saya siap menjadi muse model untuk sesi portofolio MUA, ujian/sertifikasi tata rias, private makeup class, maupun photoshoot bridal."
     },
     {
-      question: "Bagaimana proses penentuan jadwal?",
-      answer: "Penentuan jadwal dilakukan berdasarkan ketersediaan tanggal setelah brief dikonfirmasi. Disarankan melakukan booking 1–2 minggu sebelum hari pemotretan."
+      question: "Apakah bisa membuat konten video transisi & media sosial?",
+      answer: "Bisa banget! Selain foto still, saya sangat aktif dan terbiasa membuat video transisi makeup before-after dan showcase busana estetik untuk Instagram Reels & TikTok."
     },
     {
-      question: "Apakah tersedia untuk kolaborasi kreatif (TFP)?",
-      answer: "Saya terbuka untuk kolaborasi kreatif terpilih bersama fotografer, MUA, dan desainer jika memiliki moodboard dan konsep editorial yang kuat."
+      question: "Berapa lama sebelum hari pemotretan sebaiknya melakukan booking?",
+      answer: "Agar jadwal aman dan persiapan konsep matang, sangat disarankan untuk mengonfirmasi booking sekitar 1–2 minggu sebelum tanggal pelaksanaan."
     },
     {
-      question: "Bagaimana penggunaan dan credit foto?",
-      answer: "Seluruh foto hasil karya bersama diharapkan mencantumkan credit Syazta (@musse_syazta_naistha) dan tim terkait saat dipublikasikan di media sosial atau media promosi."
+      question: "Bagaimana ketentuan pencantuman credit di media sosial?",
+      answer: "Setiap publikasi hasil foto atau video di media sosial diharapkan mencantumkan tag dan credit akun @musse_syazta_naistha serta tim kreator yang terlibat."
     }
   ],
   contact: {
     whatsappNumber: "6287847628580",
-    whatsappMessage: "Halo Syazta, saya tertarik untuk berdiskusi tentang peluang kerja sama modeling. Boleh saya kirimkan detail brief-nya?",
+    whatsappMessage: "Halo Syazta, saya tertarik untuk berkolaborasi proyek photoshoot/muse model. Boleh kita diskusikan konsep dan jadwalnya?",
     email: "syaztanaisthaavianicha@gmail.com",
     instagramHandle: "musse_syazta_naistha",
     tiktokHandle: "musse_syazta",
     compCardPath: "", // Tersedia jika ada file comp card PDF
   },
-  footerNote: "Available for selected fashion campaigns, editorials, and creative collaborations.",
+  footerNote: "Terbuka untuk kolaborasi kreatif bersama MUA, fotografer, desainer busana, dan brand kampanye.",
 };
 
 /** Foto awal dari arsip yang diunggah. Metadata dinamis dapat diperbarui melalui /admin. */

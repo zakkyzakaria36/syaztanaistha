@@ -25,13 +25,13 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
     <section className="section shell work-section" id="work" aria-labelledby="work-title">
       <Reveal className="section-heading-row">
         <div>
-          <p className="eyebrow">PORTFOLIO ARCHIVE</p>
+          <p className="eyebrow">GALERI & PORTOFOLIO</p>
           <h2 id="work-title">
-            SELECTED WORK<span className="accent font-display">.</span>
+            KARYA VISUAL<span className="accent font-display">.</span>
           </h2>
         </div>
         <p className="section-aside">
-          A collection of moments, expressions, and visual stories across portrait, fashion, beauty, and editorial.
+          Koleksi ekspresi autentik, tata rias muse makeup, dan eksplorasi gaya melintasi beauty portrait, bridal, fashion lookbook, dan editorial.
         </p>
       </Reveal>
 

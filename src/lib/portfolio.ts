@@ -1,9 +1,9 @@
 import "server-only";
 
-import { fallbackImages } from "@/content";
+import { fallbackImages, siteContent } from "@/content";
 import { normalizeCredit, normalizeFocalPoint } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/server";
-import type { PortfolioImage, WorkCategory } from "@/types/portfolio";
+import type { PortfolioImage, SiteContent, WorkCategory } from "@/types/portfolio";
 
 type PhotoRow = {
   id: string;
@@ -31,25 +31,30 @@ export async function getPortfolioImages(): Promise<PortfolioImage[]> {
     const { data, error } = await supabase
       .from("photos")
       .select("*")
-      .eq("published", true)
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
 
-    if (error || !data?.length) return fallbackImages;
+    if (error || !data) return fallbackImages;
 
-    return (data as PhotoRow[]).map((row) => {
-      const { data: publicFile } = supabase.storage.from("portfolio").getPublicUrl(row.storage_path);
+    const dbPhotos: PortfolioImage[] = data.map((row: PhotoRow) => {
+      const isLocalOrAbsolute =
+        row.storage_path.startsWith("/") || row.storage_path.startsWith("http");
+
+      const srcUrl = isLocalOrAbsolute
+        ? row.storage_path
+        : supabase.storage.from("portfolio").getPublicUrl(row.storage_path).data.publicUrl;
+
       return {
         id: row.id,
         title: row.title,
         category: row.category,
         alt: row.alt_text,
-        src: publicFile.publicUrl,
+        src: srcUrl,
         storagePath: row.storage_path,
-        aspectRatio: Number(row.aspect_ratio) || 0.8,
+        aspectRatio: Number(row.aspect_ratio) || 0.67,
         credit: normalizeCredit(row.credit),
-        published: row.published,
-        sortOrder: row.sort_order,
+        published: Boolean(row.published),
+        sortOrder: row.sort_order ?? 0,
         description: row.description || "",
         isFeatured: Boolean(row.is_featured),
         focalPoint: normalizeFocalPoint(row.focal_point),
@@ -58,8 +63,55 @@ export async function getPortfolioImages(): Promise<PortfolioImage[]> {
         createdAt: row.created_at,
       };
     });
+
+    // Only display published photos on public site
+    const publishedDbPhotos = dbPhotos.filter((p) => p.published);
+
+    // Merge strategy:
+    // If database has photos, combine published DB photos with fallback images whose source path
+    // is not already represented in the database photos. This guarantees newly uploaded photos
+    // do NOT cause existing curated photos to vanish!
+    const existingSrcs = new Set(dbPhotos.map((p) => p.src));
+    const nonDuplicatedFallbacks = fallbackImages.filter(
+      (f) => !existingSrcs.has(f.src)
+    );
+
+    const merged = [...publishedDbPhotos, ...nonDuplicatedFallbacks];
+    merged.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+
+    return merged.length > 0 ? merged : fallbackImages;
   } catch {
-    // Galeri publik tetap menyala memakai foto lokal jika Supabase belum siap.
     return fallbackImages;
+  }
+}
+
+export async function getSiteSettings(): Promise<SiteContent> {
+  const supabase = await createClient();
+  if (!supabase) return siteContent;
+
+  try {
+    const { data, error } = await supabase
+      .from("site_settings")
+      .select("content")
+      .eq("id", "primary_config")
+      .maybeSingle();
+
+    if (error || !data?.content) return siteContent;
+
+    const custom = data.content as Partial<SiteContent>;
+    return {
+      ...siteContent,
+      ...custom,
+      stats: {
+        ...siteContent.stats,
+        ...(custom.stats || {}),
+      },
+      contact: {
+        ...siteContent.contact,
+        ...(custom.contact || {}),
+      },
+    };
+  } catch {
+    return siteContent;
   }
 }

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { siteContent } from "@/content";
+import { siteContent as defaultContent } from "@/content";
+import type { SiteContent } from "@/types/portfolio";
 
 const links = [
   { href: "#work", label: "Karya" },
@@ -14,17 +15,17 @@ const links = [
   { href: "#contact", label: "Kontak" },
 ];
 
-export function Navbar() {
+export function Navbar({ content = defaultContent }: { content?: SiteContent }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
     <header className="site-nav">
       <div className="nav-inner shell">
-        <Link href="#top" className="wordmark" aria-label={`${siteContent.name}, kembali ke atas`}>
-          <span>{siteContent.name}</span>
+        <Link href="#top" className="wordmark" aria-label={`${content.name}, kembali ke atas`}>
+          <span>{content.name.split(" ")[0]}</span>
           <span className="dot">.</span>
-          <span className="wordmark-stage">{siteContent.stageName}</span>
+          <span className="wordmark-stage">{content.stageName}</span>
         </Link>
         <nav className="desktop-nav" aria-label="Navigasi utama">
           {links.map((link) => (

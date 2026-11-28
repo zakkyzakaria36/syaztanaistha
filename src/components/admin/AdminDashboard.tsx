@@ -8,6 +8,7 @@ import {
   ArrowUp,
   Check,
   CheckSquare,
+  CloudDownload,
   Crosshair,
   Edit3,
   Eye,
@@ -16,14 +17,28 @@ import {
   Inbox,
   LogOut,
   Mail,
+  Plus,
+  RefreshCw,
+  Save,
   Search,
+  Settings,
   SlidersHorizontal,
   Sparkles,
   Square,
   Trash2,
+  User,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import type { PortfolioImage, WorkCategory, Inquiry } from "@/types/portfolio";
+import { siteContent as defaultSiteContent } from "@/content";
+import type {
+  PortfolioImage,
+  WorkCategory,
+  Inquiry,
+  SiteContent,
+  ServiceItem,
+  ProcessStep,
+  FaqItem,
+} from "@/types/portfolio";
 import { MultiUploader } from "./MultiUploader";
 import { PhotoEditorModal } from "./PhotoEditorModal";
 
@@ -32,19 +47,25 @@ const categories: WorkCategory[] = ["Portrait", "Fashion", "Beauty", "Editorial"
 export function AdminDashboard({
   initialPhotos,
   initialInquiries = [],
+  initialSettings = null,
   adminEmail,
 }: {
   initialPhotos: PortfolioImage[];
   initialInquiries?: Inquiry[];
+  initialSettings?: SiteContent | null;
   adminEmail: string;
 }) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<"photos" | "inquiries">("photos");
+  const [activeTab, setActiveTab] = useState<"photos" | "settings" | "inquiries">("photos");
   const [photos, setPhotos] = useState<PortfolioImage[]>(initialPhotos);
   const [inquiries, setInquiries] = useState<Inquiry[]>(initialInquiries);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
+
+  // Dynamic Site Settings state
+  const [settings, setSettings] = useState<SiteContent>(initialSettings || defaultSiteContent);
+  const [settingsSaving, setSettingsSaving] = useState(false);
 
   // Filter & Search & Sort states
   const [searchQuery, setSearchQuery] = useState("");
@@ -65,6 +86,10 @@ export function AdminDashboard({
     setInquiries(initialInquiries);
   }, [initialInquiries]);
 
+  useEffect(() => {
+    if (initialSettings) setSettings(initialSettings);
+  }, [initialSettings]);
+
   const notify = (text: string, type: "success" | "error" = "success") => {
     setMessage(text);
     setMessageType(type);
@@ -81,7 +106,6 @@ export function AdminDashboard({
   const filteredAndSortedPhotos = useMemo(() => {
     let result = [...photos];
 
-    // Search filter
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       result = result.filter(
@@ -94,12 +118,10 @@ export function AdminDashboard({
       );
     }
 
-    // Category filter
     if (selectedCategory !== "All") {
       result = result.filter((p) => p.category === selectedCategory);
     }
 
-    // Sorting
     if (sortBy === "newest") {
       result.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
     } else if (sortBy === "oldest") {
@@ -107,7 +129,6 @@ export function AdminDashboard({
     } else if (sortBy === "title") {
       result.sort((a, b) => a.title.localeCompare(b.title));
     } else {
-      // Custom sort_order
       result.sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
     }
 
@@ -132,6 +153,26 @@ export function AdminDashboard({
     }
   }
 
+  // Import local photos to Supabase
+  async function handleImportLocalPhotos() {
+    setBusy(true);
+    try {
+      const res = await fetch("/api/admin/photos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "import_local" }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Gagal menyinkronkan foto.");
+      notify(data.message || "Foto lokal berhasil disinkronkan ke Supabase database!");
+      router.refresh();
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Gagal impor foto.", "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   // Bulk Actions
   async function handleBulkPublish(published: boolean) {
     if (selectedIds.size === 0) return;
@@ -139,9 +180,17 @@ export function AdminDashboard({
     try {
       const supabase = client();
       const ids = Array.from(selectedIds);
-      const { error } = await supabase.from("photos").update({ published }).in("id", ids);
-      if (error) throw error;
+      // Update in state
       setPhotos((prev) => prev.map((p) => (selectedIds.has(p.id) ? { ...p, published } : p)));
+
+      // Filter only UUIDs for DB update
+      const uuidIds = ids.filter((id) =>
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+      );
+      if (uuidIds.length > 0) {
+        await supabase.from("photos").update({ published }).in("id", uuidIds);
+      }
+
       notify(`${ids.length} foto berhasil ${published ? "dipublikasikan" : "diubah ke draft"}.`);
       setSelectedIds(new Set());
       router.refresh();
@@ -158,9 +207,15 @@ export function AdminDashboard({
     try {
       const supabase = client();
       const ids = Array.from(selectedIds);
-      const { error } = await supabase.from("photos").update({ category: cat }).in("id", ids);
-      if (error) throw error;
       setPhotos((prev) => prev.map((p) => (selectedIds.has(p.id) ? { ...p, category: cat } : p)));
+
+      const uuidIds = ids.filter((id) =>
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+      );
+      if (uuidIds.length > 0) {
+        await supabase.from("photos").update({ category: cat }).in("id", uuidIds);
+      }
+
       notify(`Kategori ${ids.length} foto berhasil diubah ke ${cat}.`);
       setSelectedIds(new Set());
       router.refresh();
@@ -183,23 +238,23 @@ export function AdminDashboard({
 
     setBusy(true);
     try {
-      const supabase = client();
       const ids = Array.from(selectedIds);
-      const targetPhotos = photos.filter((p) => selectedIds.has(p.id));
-      const storagePaths = targetPhotos.map((p) => p.storagePath).filter(Boolean) as string[];
-
-      // Delete from DB
-      const { error: dbError } = await supabase.from("photos").delete().in("id", ids);
-      if (dbError) throw dbError;
-
-      // Delete from Storage
-      if (storagePaths.length > 0) {
-        await supabase.storage.from("portfolio").remove(storagePaths);
+      for (const id of ids) {
+        const target = photos.find((p) => p.id === id);
+        await fetch("/api/admin/photos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "delete",
+            id,
+            storagePath: target?.storagePath,
+          }),
+        });
       }
 
       setPhotos((prev) => prev.filter((p) => !selectedIds.has(p.id)));
       setSelectedIds(new Set());
-      notify(`${count} foto dan file Storage terkait berhasil dihapus bersih.`);
+      notify(`${count} foto berhasil dihapus bersih.`);
       router.refresh();
     } catch (err) {
       notify(err instanceof Error ? err.message : "Gagal menghapus foto massal.", "error");
@@ -208,30 +263,20 @@ export function AdminDashboard({
     }
   }
 
-  // Single Save from Modal
+  // Single Save from Modal via Server API (Safe for both UUIDs and local photos)
   async function handleSavePhoto(updated: PortfolioImage) {
     setBusy(true);
     try {
-      const supabase = client();
-      const { error } = await supabase
-        .from("photos")
-        .update({
-          title: updated.title.trim(),
-          category: updated.category,
-          alt_text: updated.alt.trim(),
-          description: updated.description || "",
-          credit: updated.credit || {},
-          published: updated.published,
-          aspect_ratio: updated.aspectRatio,
-          focal_point: updated.focalPoint || { x: 50, y: 35 },
-          is_featured: Boolean(updated.isFeatured),
-          is_cover: Boolean(updated.isCover),
-        })
-        .eq("id", updated.id);
+      const res = await fetch("/api/admin/photos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "upsert", photo: updated }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Gagal menyimpan perubahan.");
 
-      if (error) throw error;
-
-      setPhotos((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+      const finalUpdated = data.newId ? { ...updated, id: data.newId } : updated;
+      setPhotos((prev) => prev.map((p) => (p.id === updated.id ? finalUpdated : p)));
       setEditingPhoto(null);
       notify(`Perubahan “${updated.title}” berhasil disimpan.`);
       router.refresh();
@@ -242,17 +287,23 @@ export function AdminDashboard({
     }
   }
 
-  // Delete Single Photo
+  // Delete Single Photo via Server API
   async function handleDeleteSingle(photo: PortfolioImage) {
-    if (!window.confirm(`Hapus “${photo.title}” dan file Storage terkait secara permanen?`)) return;
+    if (!window.confirm(`Hapus “${photo.title}” secara permanen?`)) return;
     setBusy(true);
     try {
-      const supabase = client();
-      const { error: dbError } = await supabase.from("photos").delete().eq("id", photo.id);
-      if (dbError) throw dbError;
-      if (photo.storagePath) {
-        await supabase.storage.from("portfolio").remove([photo.storagePath]);
-      }
+      const res = await fetch("/api/admin/photos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "delete",
+          id: photo.id,
+          storagePath: photo.storagePath,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Gagal menghapus foto.");
+
       setPhotos((prev) => prev.filter((p) => p.id !== photo.id));
       notify(`Foto “${photo.title}” berhasil dihapus.`);
       router.refresh();
@@ -272,17 +323,11 @@ export function AdminDashboard({
     const currentItem = list[index];
     const targetItem = list[target];
 
-    // Swap order
     const firstOrder = targetItem.sortOrder ?? target;
     const secondOrder = currentItem.sortOrder ?? index;
 
     setBusy(true);
     try {
-      const supabase = client();
-      await Promise.all([
-        supabase.from("photos").update({ sort_order: firstOrder }).eq("id", currentItem.id),
-        supabase.from("photos").update({ sort_order: secondOrder }).eq("id", targetItem.id),
-      ]);
       setPhotos((prev) =>
         prev.map((p) => {
           if (p.id === currentItem.id) return { ...p, sortOrder: firstOrder };
@@ -290,16 +335,47 @@ export function AdminDashboard({
           return p;
         })
       );
+
+      const supabase = client();
+      const isCurrentUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(currentItem.id);
+      const isTargetUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetItem.id);
+
+      if (isCurrentUuid) {
+        await supabase.from("photos").update({ sort_order: firstOrder }).eq("id", currentItem.id);
+      }
+      if (isTargetUuid) {
+        await supabase.from("photos").update({ sort_order: secondOrder }).eq("id", targetItem.id);
+      }
+
       notify("Urutan berhasil diperbarui.");
-      router.refresh();
-    } catch (err) {
-      notify("Gagal memperbarui urutan.", "error");
+    } catch {
+      notify("Gagal memperbarui urutan di server.", "error");
     } finally {
       setBusy(false);
     }
   }
 
-  // Inquiries status update
+  // Save Site Settings
+  async function saveSiteSettings() {
+    setSettingsSaving(true);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: settings }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Gagal menyimpan pengaturan.");
+      notify(data.message || "Pengaturan profil & konten website berhasil disimpan!");
+      router.refresh();
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Gagal menyimpan pengaturan.", "error");
+    } finally {
+      setSettingsSaving(false);
+    }
+  }
+
+  // Inquiries handlers
   async function updateInquiryStatus(id: string, status: "new" | "contacted" | "completed") {
     try {
       const supabase = client();
@@ -337,7 +413,7 @@ export function AdminDashboard({
       <div className="admin-topbar">
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <a href="/" className="admin-brand">
-            SYAZTA<span>.</span> <small style={{ fontSize: 11, color: "var(--accent)" }}>STUDIO ADMIN</small>
+            {settings.name}<span>.</span> <small style={{ fontSize: 11, color: "var(--accent)" }}>STUDIO ADMIN</small>
           </a>
           <a
             href="/admin/preview"
@@ -364,9 +440,9 @@ export function AdminDashboard({
         <div className="admin-header">
           <div>
             <p className="eyebrow">PORTFOLIO WORKSPACE</p>
-            <h1>Photo Management Studio</h1>
+            <h1>Studio Pengontrol Lengkap</h1>
             <p style={{ color: "var(--muted)", margin: "8px 0 0", fontSize: 14 }}>
-              Upload foto massal, atur titik fokus wajah (focal point), dan kelola pesan booking model.
+              Kelola galeri foto, ubah identitas & rules modeling klien, serta tinjau pesan booking brand.
             </p>
           </div>
 
@@ -377,6 +453,14 @@ export function AdminDashboard({
               onClick={() => setActiveTab("photos")}
             >
               Foto Galeri ({photos.length})
+            </button>
+            <button
+              type="button"
+              className={`admin-tab ${activeTab === "settings" ? "is-active" : ""}`}
+              onClick={() => setActiveTab("settings")}
+            >
+              <Settings size={14} style={{ display: "inline", marginRight: 4 }} />
+              Konten & Profil Model
             </button>
             <button
               type="button"
@@ -399,13 +483,12 @@ export function AdminDashboard({
         {/* TAB 1: PHOTOS */}
         {activeTab === "photos" && (
           <>
-            {/* MULTI-UPLOADER WORKSPACE */}
             <MultiUploader
               onUploadSuccess={() => router.refresh()}
               notify={notify}
             />
 
-            {/* GALLERY ORGANIZATION TOOLBAR */}
+            {/* GALLERY TOOLBAR */}
             <div
               style={{
                 background: "#141414",
@@ -418,9 +501,7 @@ export function AdminDashboard({
                 gap: 14,
               }}
             >
-              {/* Row 1: Search, Filter Category, Sort */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-                {/* Search */}
                 <div style={{ position: "relative", minWidth: 260, flex: "1 1 260px" }}>
                   <Search
                     size={14}
@@ -444,7 +525,6 @@ export function AdminDashboard({
                   />
                 </div>
 
-                {/* Categories */}
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
                   <button
                     type="button"
@@ -470,7 +550,6 @@ export function AdminDashboard({
                   })}
                 </div>
 
-                {/* Sort */}
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <span style={{ fontSize: 11, color: "var(--muted)", textTransform: "uppercase" }}>Urutkan:</span>
                   <select
@@ -490,10 +569,21 @@ export function AdminDashboard({
                     <option value="oldest">Terlama</option>
                     <option value="title">Judul (A-Z)</option>
                   </select>
+
+                  <button
+                    type="button"
+                    className="admin-button"
+                    style={{ minHeight: 32, padding: "0 10px", fontSize: 11 }}
+                    onClick={handleImportLocalPhotos}
+                    disabled={busy}
+                    title="Sinkronkan semua foto lokal ke Supabase agar bisa diedit online"
+                  >
+                    <CloudDownload size={13} /> Sinkron ke Cloud
+                  </button>
                 </div>
               </div>
 
-              {/* Row 2: Multi-select & Bulk Operations Bar */}
+              {/* Bulk Operations Bar */}
               <div
                 style={{
                   display: "flex",
@@ -529,11 +619,9 @@ export function AdminDashboard({
                   )}
                 </div>
 
-                {/* Bulk Actions */}
                 {selectedIds.size > 0 && (
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     <span style={{ fontSize: 11, color: "var(--muted)" }}>Aksi Massal:</span>
-
                     <select
                       onChange={(e) => {
                         if (e.target.value) {
@@ -563,7 +651,6 @@ export function AdminDashboard({
                       className="admin-button"
                       onClick={() => handleBulkPublish(true)}
                       style={{ minHeight: 30, padding: "0 10px", fontSize: 11 }}
-                      title="Publikasikan semua yang dipilih"
                     >
                       <Eye size={12} /> Publikasikan
                     </button>
@@ -573,7 +660,6 @@ export function AdminDashboard({
                       className="admin-button"
                       onClick={() => handleBulkPublish(false)}
                       style={{ minHeight: 30, padding: "0 10px", fontSize: 11 }}
-                      title="Ubah semua yang dipilih ke Draft"
                     >
                       <EyeOff size={12} /> Set Draft
                     </button>
@@ -619,7 +705,6 @@ export function AdminDashboard({
                           transition: "border-color 0.2s ease",
                         }}
                       >
-                        {/* Image Preview with Focal Point Overlay */}
                         <div
                           style={{
                             position: "relative",
@@ -639,7 +724,6 @@ export function AdminDashboard({
                             sizes="280px"
                           />
 
-                          {/* Selection Checkbox */}
                           <div
                             onClick={(e) => {
                               e.stopPropagation();
@@ -665,17 +749,7 @@ export function AdminDashboard({
                             )}
                           </div>
 
-                          {/* Status Badges */}
-                          <div
-                            style={{
-                              position: "absolute",
-                              top: 8,
-                              right: 8,
-                              display: "flex",
-                              gap: 4,
-                              zIndex: 5,
-                            }}
-                          >
+                          <div style={{ position: "absolute", top: 8, right: 8, display: "flex", gap: 4, zIndex: 5 }}>
                             {photo.isFeatured && (
                               <span
                                 style={{
@@ -707,7 +781,6 @@ export function AdminDashboard({
                             </span>
                           </div>
 
-                          {/* Focal Point Indicator */}
                           <div
                             style={{
                               position: "absolute",
@@ -727,7 +800,6 @@ export function AdminDashboard({
                           </div>
                         </div>
 
-                        {/* Card Content */}
                         <div style={{ padding: 14, flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                           <div>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}>
@@ -744,7 +816,6 @@ export function AdminDashboard({
                             </p>
                           </div>
 
-                          {/* Action Buttons */}
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--border)", paddingTop: 10 }}>
                             <button
                               type="button"
@@ -798,7 +869,347 @@ export function AdminDashboard({
           </>
         )}
 
-        {/* TAB 2: INQUIRIES */}
+        {/* TAB 2: SETTINGS (KONTEN, NAMA, RULES, BIO, LAYANAN, FAQ) */}
+        {activeTab === "settings" && (
+          <section style={{ display: "grid", gap: 24 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div>
+                <h2 style={{ fontSize: 20, color: "#fff", margin: 0 }}>Pengaturan Profil, Nama & Rules Model</h2>
+                <p style={{ fontSize: 13, color: "var(--muted)", margin: "4px 0 0" }}>
+                  Klien dapat mengubah identitas, biografi, aturan kerja sama, kontak WhatsApp, dan daftar layanan secara mandiri.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="button button-accent"
+                onClick={saveSiteSettings}
+                disabled={settingsSaving}
+                style={{ minHeight: 40, padding: "0 22px" }}
+              >
+                <Save size={15} /> {settingsSaving ? "Menyimpan..." : "Simpan Semua Pengaturan"}
+              </button>
+            </div>
+
+            {/* 1. IDENTITAS UTAMA & HERO */}
+            <div className="admin-panel">
+              <h3 style={{ fontSize: 16, color: "var(--accent)", margin: "0 0 16px" }}>1. Identitas Personal & Hero Cover</h3>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="field">
+                  <label htmlFor="set-name">Nama Utama</label>
+                  <input
+                    id="set-name"
+                    value={settings.name}
+                    onChange={(e) => setSettings({ ...settings, name: e.target.value })}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="set-stagename">Nama Panggung / Alias</label>
+                  <input
+                    id="set-stagename"
+                    value={settings.stageName}
+                    onChange={(e) => setSettings({ ...settings, stageName: e.target.value })}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="set-greeting">Sapaan Hero</label>
+                  <input
+                    id="set-greeting"
+                    value={settings.greeting}
+                    onChange={(e) => setSettings({ ...settings, greeting: e.target.value })}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="set-role">Profesi / Headline Kecil</label>
+                  <input
+                    id="set-role"
+                    value={settings.role}
+                    onChange={(e) => setSettings({ ...settings, role: e.target.value })}
+                  />
+                </div>
+                <div className="field full">
+                  <label htmlFor="set-tagline">Tagline Utama</label>
+                  <input
+                    id="set-tagline"
+                    value={settings.tagline}
+                    onChange={(e) => setSettings({ ...settings, tagline: e.target.value })}
+                  />
+                </div>
+                <div className="field full">
+                  <label htmlFor="set-intro">Intro Singkat Hero</label>
+                  <textarea
+                    id="set-intro"
+                    rows={2}
+                    value={settings.intro}
+                    onChange={(e) => setSettings({ ...settings, intro: e.target.value })}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 2. SPESIFIKASI & RULES KERJA SAMA */}
+            <div className="admin-panel">
+              <h3 style={{ fontSize: 16, color: "var(--accent)", margin: "0 0 16px" }}>2. Spesifikasi Fisik & Rules Kerja Sama</h3>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+                <div className="field">
+                  <label htmlFor="set-height">Tinggi Badan</label>
+                  <input
+                    id="set-height"
+                    placeholder="Contoh: 165 cm"
+                    value={settings.stats.height || ""}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        stats: { ...settings.stats, height: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="set-location">Domisili / Wilayah</label>
+                  <input
+                    id="set-location"
+                    placeholder="Contoh: Jawa Tengah (Siap Luar Kota)"
+                    value={settings.stats.location || ""}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        stats: { ...settings.stats, location: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="set-avail">Status Ketersediaan</label>
+                  <input
+                    id="set-avail"
+                    placeholder="Contoh: Available for Collaboration"
+                    value={settings.stats.availability || ""}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        stats: { ...settings.stats, availability: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 3. BIO LENGKAP MODEL */}
+            <div className="admin-panel">
+              <h3 style={{ fontSize: 16, color: "var(--accent)", margin: "0 0 16px" }}>3. Narasi Bio Lengkap (Section About)</h3>
+              <div style={{ display: "grid", gap: 14 }}>
+                <div className="field">
+                  <label htmlFor="bio-1">Paragraf 1: Perkenalan & Pengalaman</label>
+                  <textarea
+                    id="bio-1"
+                    rows={3}
+                    value={settings.aboutBio[0] || ""}
+                    onChange={(e) => {
+                      const newBio = [...settings.aboutBio];
+                      newBio[0] = e.target.value;
+                      setSettings({ ...settings, aboutBio: newBio });
+                    }}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="bio-2">Paragraf 2: Eksplorasi Visual & Mood Busana</label>
+                  <textarea
+                    id="bio-2"
+                    rows={3}
+                    value={settings.aboutBio[1] || ""}
+                    onChange={(e) => {
+                      const newBio = [...settings.aboutBio];
+                      newBio[1] = e.target.value;
+                      setSettings({ ...settings, aboutBio: newBio });
+                    }}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="bio-3">Paragraf 3: Karakter Profesionalisme & Kolaborasi</label>
+                  <textarea
+                    id="bio-3"
+                    rows={3}
+                    value={settings.aboutBio[2] || ""}
+                    onChange={(e) => {
+                      const newBio = [...settings.aboutBio];
+                      newBio[2] = e.target.value;
+                      setSettings({ ...settings, aboutBio: newBio });
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 4. KONTAK & MEDIA SOSIAL */}
+            <div className="admin-panel">
+              <h3 style={{ fontSize: 16, color: "var(--accent)", margin: "0 0 16px" }}>4. Kontak & Media Sosial</h3>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="field">
+                  <label htmlFor="set-wa">Nomor WhatsApp (dengan kode negara tanpa +)</label>
+                  <input
+                    id="set-wa"
+                    placeholder="Contoh: 6287847628580"
+                    value={settings.contact.whatsappNumber}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        contact: { ...settings.contact, whatsappNumber: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="set-email">Alamat Email</label>
+                  <input
+                    id="set-email"
+                    type="email"
+                    value={settings.contact.email}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        contact: { ...settings.contact, email: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="set-ig">Username Instagram (tanpa @)</label>
+                  <input
+                    id="set-ig"
+                    value={settings.contact.instagramHandle}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        contact: { ...settings.contact, instagramHandle: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="set-tiktok">Username TikTok (tanpa @)</label>
+                  <input
+                    id="set-tiktok"
+                    value={settings.contact.tiktokHandle}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        contact: { ...settings.contact, tiktokHandle: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+                <div className="field full">
+                  <label htmlFor="set-wamsg">Template Pesan Otomatis WhatsApp</label>
+                  <textarea
+                    id="set-wamsg"
+                    rows={2}
+                    value={settings.contact.whatsappMessage}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        contact: { ...settings.contact, whatsappMessage: e.target.value },
+                      })
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 5. DAFTAR FAQ (TANYA JAWAB) */}
+            <div className="admin-panel">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+                <h3 style={{ fontSize: 16, color: "var(--accent)", margin: 0 }}>5. FAQ (Tanya Jawab Klien)</h3>
+                <button
+                  type="button"
+                  className="admin-button"
+                  onClick={() => {
+                    setSettings({
+                      ...settings,
+                      faqs: [
+                        ...settings.faqs,
+                        { question: "Pertanyaan Baru?", answer: "Jawaban pertanyaan..." },
+                      ],
+                    });
+                  }}
+                  style={{ minHeight: 30, fontSize: 11 }}
+                >
+                  <Plus size={13} /> Tambah FAQ
+                </button>
+              </div>
+
+              <div style={{ display: "grid", gap: 14 }}>
+                {settings.faqs.map((faq, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      background: "#1c1c1c",
+                      padding: 14,
+                      borderRadius: 8,
+                      border: "1px solid var(--border)",
+                      display: "grid",
+                      gap: 8,
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: "var(--accent)" }}>
+                        FAQ #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSettings({
+                            ...settings,
+                            faqs: settings.faqs.filter((_, i) => i !== idx),
+                          });
+                        }}
+                        style={{ background: "transparent", border: 0, color: "#ff7878", cursor: "pointer" }}
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
+                    <input
+                      placeholder="Pertanyaan..."
+                      value={faq.question}
+                      onChange={(e) => {
+                        const newFaqs = [...settings.faqs];
+                        newFaqs[idx].question = e.target.value;
+                        setSettings({ ...settings, faqs: newFaqs });
+                      }}
+                      style={{ background: "#252525", border: "1px solid var(--border)", borderRadius: 6, padding: "8px 12px", color: "#fff", fontSize: 12 }}
+                    />
+                    <textarea
+                      rows={2}
+                      placeholder="Jawaban..."
+                      value={faq.answer}
+                      onChange={(e) => {
+                        const newFaqs = [...settings.faqs];
+                        newFaqs[idx].answer = e.target.value;
+                        setSettings({ ...settings, faqs: newFaqs });
+                      }}
+                      style={{ background: "#252525", border: "1px solid var(--border)", borderRadius: 6, padding: "8px 12px", color: "#fff", fontSize: 12 }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* SAVE BUTTON AT BOTTOM */}
+            <div style={{ display: "flex", justifyContent: "flex-end" }}>
+              <button
+                type="button"
+                className="button button-accent"
+                onClick={saveSiteSettings}
+                disabled={settingsSaving}
+                style={{ minHeight: 44, padding: "0 28px", fontSize: 13 }}
+              >
+                <Save size={16} /> {settingsSaving ? "Menyimpan..." : "Simpan Semua Pengaturan"}
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* TAB 3: INQUIRIES */}
         {activeTab === "inquiries" && (
           <section>
             {!inquiries.length ? (

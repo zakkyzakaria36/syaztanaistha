@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Music2, Send } from "lucide-react";
-import { siteContent } from "@/content";
+import { siteContent as defaultContent } from "@/content";
+import type { SiteContent } from "@/types/portfolio";
 import { Reveal } from "@/components/Reveal";
 
 function InstagramIcon() {
@@ -25,8 +26,8 @@ function InstagramIcon() {
   );
 }
 
-export function Contact() {
-  const { contact } = siteContent;
+export function Contact({ content = defaultContent }: { content?: SiteContent }) {
+  const { contact } = content;
   const whatsappHref = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     contact.whatsappMessage
   )}`;
@@ -48,7 +49,7 @@ export function Contact() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (form.honeypot) return; // Spam bot trapped
+    if (form.honeypot) return;
 
     setSubmitting(true);
     setStatus("idle");
@@ -94,13 +95,12 @@ export function Contact() {
     <section className="section contact-section" id="contact" aria-labelledby="contact-title">
       <div className="shell contact-inner">
         <Reveal className="contact-left">
-          <p className="eyebrow">GET IN TOUCH & BOOKING</p>
+          <p className="eyebrow">HUBUNGI & BOOKING JADWAL</p>
           <h2 id="contact-title">
             MARI BIKIN SESUATU <span className="accent font-display">BARENG</span>.
           </h2>
           <p className="contact-copy">
-            Punya konsep campaign, photoshoot komersial, beauty session, atau project kreatif yang
-            ingin diwujudkan? Kirimkan detail brief Anda atau hubungi langsung melalui saluran di bawah.
+            Punya ide kreatif, butuh muse model untuk sesi riasan MUA, kampanye brand fashion, atau photoshoot komersial? Ceritakan konsepmu atau hubungi langsung kontak di bawah.
           </p>
 
           <div className="direct-contact-list">
@@ -167,7 +167,6 @@ export function Contact() {
             )}
 
             <form onSubmit={handleSubmit} className="form-grid">
-              {/* Anti-spam honeypot */}
               <input
                 type="text"
                 name="honeypot"

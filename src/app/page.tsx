@@ -9,28 +9,31 @@ import { WorkProcess } from "@/components/WorkProcess";
 import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { getPortfolioImages } from "@/lib/portfolio";
+import { getPortfolioImages, getSiteSettings } from "@/lib/portfolio";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const images = await getPortfolioImages();
+  const [images, settings] = await Promise.all([
+    getPortfolioImages(),
+    getSiteSettings(),
+  ]);
 
   return (
     <>
       <Preloader />
-      <Navbar />
+      <Navbar content={settings} />
       <main>
-        <Hero />
+        <Hero content={settings} />
         <Marquee />
         <Gallery images={images} />
-        <About />
-        <Services />
-        <WorkProcess />
-        <FAQ />
-        <Contact />
+        <About content={settings} />
+        <Services content={settings} />
+        <WorkProcess content={settings} />
+        <FAQ content={settings} />
+        <Contact content={settings} />
       </main>
-      <Footer />
+      <Footer content={settings} />
     </>
   );
 }
