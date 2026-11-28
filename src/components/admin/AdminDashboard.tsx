@@ -359,14 +359,28 @@ export function AdminDashboard({
   async function saveSiteSettings() {
     setSettingsSaving(true);
     try {
-      // Ensure all required fields are present
+      // Ensure all required fields from SiteContent type are present
+      // Compare with type definition to ensure completeness
       const completeSettings: SiteContent = {
-        ...settings,
-        // Preserve fields not in the form
+        // Basic identity fields (in form)
+        name: settings.name || defaultSiteContent.name,
+        stageName: settings.stageName || defaultSiteContent.stageName,
+        role: settings.role || defaultSiteContent.role,
+        label: settings.label || defaultSiteContent.label,
+        greeting: settings.greeting || defaultSiteContent.greeting,
+        tagline: settings.tagline || defaultSiteContent.tagline,
+        intro: settings.intro || defaultSiteContent.intro,
+        aboutTitle: settings.aboutTitle || defaultSiteContent.aboutTitle,
+        aboutBio: settings.aboutBio || defaultSiteContent.aboutBio,
+        stats: settings.stats || defaultSiteContent.stats,
+        contact: settings.contact || defaultSiteContent.contact,
+        
+        // Array/object fields not in form - preserve from existing or default
         marqueeKeywords: settings.marqueeKeywords || defaultSiteContent.marqueeKeywords,
         categories: settings.categories || defaultSiteContent.categories,
         services: settings.services || defaultSiteContent.services,
         processSteps: settings.processSteps || defaultSiteContent.processSteps,
+        faqs: settings.faqs || defaultSiteContent.faqs,
         footerNote: settings.footerNote || defaultSiteContent.footerNote,
       };
 

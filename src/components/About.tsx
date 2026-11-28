@@ -3,20 +3,22 @@
 import Image from "next/image";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useState, useEffect } from "react";
 import { siteContent as defaultContent } from "@/content";
 import type { SiteContent } from "@/types/portfolio";
 import { Reveal } from "@/components/Reveal";
 
-/** Deteksi touch device agar animasi floating tidak berjalan di mobile */
-function isTouchDevice(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(pointer: coarse)").matches;
-}
-
 export function About({ content = defaultContent }: { content?: SiteContent }) {
   const reduce = useReducedMotion();
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    // Move device detection to client-side effect to avoid SSR hydration mismatch
+    setIsTouchDevice(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
   // Matikan animasi kontinyu di touch/mobile device
-  const noFloat = reduce || (typeof window !== "undefined" && isTouchDevice());
+  const noFloat = reduce || isTouchDevice;
 
   const stats = [
     { label: "Tinggi", value: content.stats.height },

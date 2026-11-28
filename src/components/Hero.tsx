@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { siteContent as defaultContent } from "@/content";
@@ -10,13 +10,15 @@ import type { SiteContent } from "@/types/portfolio";
 export function Hero({ content = defaultContent }: { content?: SiteContent }) {
   const reduce = useReducedMotion();
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    // Move device detection to client-side effect to avoid SSR hydration mismatch
+    setIsTouchDevice(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (reduce) return;
-    // Hanya aktifkan parallax pada desktop mouse (pointer: fine) agar menghemat CPU & baterai mobile
-    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
-      return;
-    }
+    if (reduce || isTouchDevice) return;
     const { clientX, clientY, currentTarget } = e;
     const { left, top, width, height } = currentTarget.getBoundingClientRect();
     const x = ((clientX - left) / width - 0.5) * 16;
@@ -42,7 +44,7 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
           className="hero-glow"
           aria-hidden="true"
           animate={
-            reduce || (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches)
+            reduce || isTouchDevice
               ? undefined
               : {
                   scale: [1, 1.08, 1],

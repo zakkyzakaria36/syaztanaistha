@@ -256,21 +256,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   letter-spacing: 0.14em;
 }
 .hero-stage {
-  min-height: 720px;
+  min-height: auto;
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   overflow: hidden;
   border-radius: 12px;
   margin: 18px 0;
-  background: radial-gradient(circle at 65% 50%, #171217 0%, #0A0A0A 70%);
+  background: radial-gradient(circle at 50% 50%, #171217 0%, #0A0A0A 70%);
   border: 1px solid var(--border);
+  padding: 60px 5% 40px;
+  gap: 32px;
 }
-/* Hero glow – subtle pink accent, no gray overlay */
+/* Hero glow – subtle pink accent, centered for vertical layout */
 .hero-glow {
   position: absolute;
-  right: 15%;
-  top: 25%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   width: 440px;
   height: 440px;
   border-radius: 50%;
@@ -280,32 +284,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   z-index: 1;
 }
 
-/* Sembunyikan nama latar besar di mobile agar tidak overflow horizontal */
-@media (max-width: 768px) {
-  .hero-name-back {
-    display: none;
-  }
-}
 .hero-name-back {
-  position: absolute;
-  z-index: 1;
-  top: 8%;
-  left: 2%;
-  font-family: var(--font-display);
-  font-size: clamp(140px, 25vw, 340px);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
-  color: rgba(255, 255, 255, 0.035);
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
+  display: none;
 }
+
+/* Hero Copy - Now first in vertical stack */
 .hero-copy {
   position: relative;
   z-index: 3;
-  width: 52%;
-  padding: 60px 0 60px 5%;
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+  padding: 0;
 }
 .hero-eyebrow {
   display: inline-block;
@@ -337,7 +327,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-role-category {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   margin-bottom: 20px;
 }
@@ -353,45 +343,59 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   line-height: 1.5;
 }
 .hero-tagline {
-  max-width: 520px;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
   font-size: clamp(16px, 1.7vw, 21px);
   line-height: 1.48;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: #e5e5e5;
-  margin: 0 0 14px;
+  margin-bottom: 14px;
 }
 .hero-intro {
-  max-width: 420px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
-  margin: 0 0 28px;
+  margin-bottom: 28px;
 }
 .hero-actions {
   display: flex;
   gap: 12px;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
 }
+
+/* Hero Portrait - Second in vertical stack */
 .hero-portrait {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  right: 2%;
-  bottom: 0;
-  width: 54%;
-  height: 100%;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  min-height: 500px;
   pointer-events: none;
   display: flex;
   align-items: flex-end;
-  justify-content: flex-end;
+  justify-content: center;
+}
+.hero-portrait-inner {
+  position: relative;
+  width: 100%;
+  height: 600px;
   mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
   -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
 }
 .hero-image {
   object-fit: contain;
-  object-position: right bottom;
+  object-position: center bottom;
 }
+
+/* Hero Bottom - Caption/description below photo */
 .hero-bottom {
   border-top: 1px solid var(--border);
   min-height: 56px;
@@ -1369,16 +1373,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
   /* ── MOBILE HERO ── */
   .hero-stage {
-    min-height: 580px;
-    align-items: flex-start;
-    flex-direction: column;
+    padding: 40px 5% 32px;
+    gap: 24px;
   }
-  /* hero-name-back sudah disembunyikan via media query di atas */
   .hero-copy {
-    position: relative;
-    z-index: 4;
-    width: 100%;
-    padding: 28px 5% 0;
+    text-align: center;
+    max-width: 100%;
   }
   .hero-copy h1 {
     font-size: clamp(28px, 9vw, 42px);
@@ -1391,35 +1391,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero-intro {
     max-width: 100%;
     font-size: 13px;
-    margin: 0 0 20px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    margin-bottom: 20px;
   }
   .hero-actions {
     gap: 10px;
     flex-wrap: wrap;
   }
-  /* Portrait – menonjol di kanan-bawah, tidak menghalangi teks */
+  /* Portrait remains in document flow, centered */
   .hero-portrait {
-    position: absolute;
-    right: -4%;
-    bottom: 0;
-    width: 68%;
-    height: 65%;
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 78%, rgba(0,0,0,0) 100%);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 78%, rgba(0,0,0,0) 100%);
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-height: 450px;
+  }
+  .hero-portrait-inner {
+    height: 500px;
   }
   .hero-image {
-    object-position: center top;
+    object-position: center bottom;
   }
-  /* Kurangi glow agar ringan di mobile */
+  /* Smaller glow for mobile performance */
   .hero-glow {
     width: 200px;
     height: 200px;
-    right: 8%;
-    top: 28%;
     filter: blur(36px);
   }
   .section {
