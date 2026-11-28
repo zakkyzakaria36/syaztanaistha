@@ -105,7 +105,7 @@ export function About({ content = defaultContent }: { content?: SiteContent }) {
               }}
             >
               <Image
-                src="/images/about-syazta.png"
+                src="/images/about-syazta.webp"
                 alt={`${content.name} (${content.stageName}) — Portrait Editorial Pose`}
                 fill
                 sizes="(max-width: 768px) 95vw, 45vw"

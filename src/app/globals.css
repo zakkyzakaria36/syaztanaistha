@@ -266,6 +266,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: radial-gradient(circle at 65% 50%, #171217 0%, #0A0A0A 70%);
   border: 1px solid var(--border);
 }
+/* Hero glow – subtle pink accent, no gray overlay */
 .hero-glow {
   position: absolute;
   right: 15%;
@@ -277,6 +278,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   filter: blur(60px);
   pointer-events: none;
   z-index: 1;
+}
+
+/* Sembunyikan nama latar besar di mobile agar tidak overflow horizontal */
+@media (max-width: 768px) {
+  .hero-name-back {
+    display: none;
+  }
 }
 .hero-name-back {
   position: absolute;
@@ -1035,6 +1043,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   padding-bottom: 40px;
   overflow: hidden;
 }
+/* Footer big name – fluid size, no overflow */
 .footer-big-name {
   font-family: var(--font-display);
   font-size: clamp(64px, 16vw, 220px);
@@ -1046,6 +1055,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   margin-bottom: 40px;
   user-select: none;
   pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
 }
 .footer-bottom-row {
   display: flex;

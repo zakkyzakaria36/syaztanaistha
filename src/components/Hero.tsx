@@ -13,31 +13,32 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     if (reduce) return;
+    // Hanya aktifkan parallax pada desktop mouse (pointer: fine) agar menghemat CPU & baterai mobile
+    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
+      return;
+    }
     const { clientX, clientY, currentTarget } = e;
     const { left, top, width, height } = currentTarget.getBoundingClientRect();
-    const x = ((clientX - left) / width - 0.5) * 20;
-    const y = ((clientY - top) / height - 0.5) * 20;
+    const x = ((clientX - left) / width - 0.5) * 16;
+    const y = ((clientY - top) / height - 0.5) * 16;
     setMousePos({ x, y });
   }
 
   return (
     <section className="hero shell" id="top" aria-labelledby="hero-title">
+      {/* Editorial Meta Bar: Ringkas & rapi di semua ukuran layar */}
       <div className="hero-meta">
-        <span>{content.label}</span>
-        <span>{content.stats.location || "JAWA TENGAH (SIAP LUAR KOTA)"}</span>
-        <span>{content.stats.availability || "TERBUKA UNTUK KOLABORASI"}</span>
+        <span className="hero-meta-item">PORTOFOLIO MODEL / 2026</span>
+        <span className="hero-meta-item">JAWA TENGAH (SIAP LUAR KOTA)</span>
+        <span className="hero-meta-item">TERBUKA UNTUK KOLABORASI</span>
       </div>
 
       <div
         className="hero-stage"
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setMousePos({ x: 0, y: 0 })}
-        style={{
-          background:
-            "radial-gradient(circle at 68% 45%, #1f141b 0%, #120d12 40%, #0A0A0A 80%)",
-        }}
       >
-        {/* Dynamic Multi-Layer Glow (Atmospheric Cinematic Blender Lighting) */}
+        {/* Subtle Ambient Studio Light (Aksen pink lembut, tidak bocor / abu-abu) */}
         <motion.div
           className="hero-glow"
           aria-hidden="true"
@@ -46,7 +47,7 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
               ? undefined
               : {
                   scale: [1, 1.08, 1],
-                  opacity: [0.75, 0.95, 0.75],
+                  opacity: [0.65, 0.85, 0.65],
                 }
           }
           transition={{
@@ -54,43 +55,38 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
             duration: 6,
             ease: "easeInOut",
           }}
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255, 143, 184, 0.35) 0%, rgba(255, 143, 184, 0.12) 40%, transparent 70%)",
-            filter: "blur(65px)",
-          }}
         />
 
-        {/* Big Background Architectural Typography */}
-        <div className="hero-name-back font-display" aria-hidden="true">
-          {content.name}
-        </div>
-
-        {/* Hero Copy Content */}
+        {/* Hero Copy Content — Hierarki visual bersih & proporsional */}
         <motion.div
           className="hero-copy"
-          initial={reduce ? false : { opacity: 0, y: 32 }}
+          initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={reduce ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Prominent Personal Identity Greeting */}
-          <motion.div
-            className="hero-greeting-badge"
-            initial={reduce ? false : { scale: 0.9, opacity: 0 }}
-            animate={reduce ? undefined : { scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-          >
-            <Sparkles size={14} />
-            <span>{content.greeting}</span>
-          </motion.div>
+          {/* 1. Small Greeting */}
+          <div className="hero-greeting-badge">
+            <Sparkles size={13} />
+            <span>HI, SAYA SYAZTA.</span>
+          </div>
 
-          <h1 id="hero-title">
-            {content.name}
+          {/* 2. Main Display Name */}
+          <h1 id="hero-title" className="hero-headline">
+            SYAZTA
           </h1>
 
-          <p className="hero-tagline">{content.tagline}</p>
-          <p className="hero-intro">{content.intro}</p>
+          {/* 3. Role & Categories */}
+          <div className="hero-role-category">
+            <span className="hero-role-pill">Freelance Model</span>
+            <span className="hero-category-list">FASHION · BEAUTY · PORTRAIT · EDITORIAL</span>
+          </div>
 
+          {/* 4. Short Introduction */}
+          <p className="hero-intro">
+            Menghadirkan karakter kuat, keanggunan, dan ekspresi autentik untuk menghidupkan visi artistik para kreator dan brand di setiap frame.
+          </p>
+
+          {/* 5. CTAs */}
           <div className="hero-actions">
             <a href="#work" className="button button-accent">
               Lihat Karya <ArrowUpRight size={16} />
@@ -101,64 +97,37 @@ export function Hero({ content = defaultContent }: { content?: SiteContent }) {
           </div>
         </motion.div>
 
-        {/* Hero Portrait: New Syazta Cutout with Smooth Gradient Blender Fade & Parallax */}
+        {/* Hero Portrait: Cutout Model Dominan, Terang & Proporsional */}
         <motion.div
           className="hero-portrait"
-          initial={reduce ? false : { opacity: 0, scale: 0.94, y: 30 }}
+          initial={reduce ? false : { opacity: 0, scale: 0.95 }}
           animate={
             reduce
               ? undefined
               : {
                   opacity: 1,
                   scale: 1,
-                  x: mousePos.x * -0.7,
-                  y: mousePos.y * -0.7,
+                  x: mousePos.x * -0.5,
+                  y: mousePos.y * -0.5,
                 }
           }
-          transition={{ duration: 0.95, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            position: "absolute",
-            zIndex: 3,
-            right: "2%",
-            bottom: 0,
-            width: "56%",
-            height: "100%",
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "flex-end",
-            pointerEvents: "none",
-            maskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0.5) 92%, rgba(0,0,0,0) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0.5) 92%, rgba(0,0,0,0) 100%)",
-          }}
+          transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div
-            style={{
-              position: "relative",
-              width: "100%",
-              height: "100%",
-              filter: "drop-shadow(0 20px 45px rgba(0,0,0,0.75))",
-            }}
-          >
+          <div className="hero-portrait-inner">
             <Image
-              src="/images/hero-cover.png"
-              alt={`${content.name} (${content.stageName}) — High Fashion Editorial Model Portfolio`}
+              src="/images/hero-cover.webp"
+              alt="Syazta — Freelance Model High Fashion Editorial Portfolio"
               fill
               priority
-              sizes="(max-width: 768px) 95vw, 56vw"
+              sizes="(max-width: 768px) 90vw, 52vw"
               className="hero-image"
-              style={{
-                objectFit: "contain",
-                objectPosition: "right bottom",
-              }}
             />
           </div>
         </motion.div>
       </div>
 
       <div className="hero-bottom">
-        <span>{content.role}</span>
+        <span>FREELANCE MODEL · BEAUTY, BRIDAL, FASHION & EDITORIAL</span>
         <a href="#work">
           <span>Gulir untuk melihat karya</span>
           <ArrowDown size={14} />

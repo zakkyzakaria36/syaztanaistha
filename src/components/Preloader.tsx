@@ -14,15 +14,23 @@ export function Preloader() {
       return;
     }
 
-    // Durasi total 4.0 detik: tempo sinematik lambat & berkelas sebagai hook psikologis
+    const hasSeen = typeof window !== "undefined" ? sessionStorage.getItem("syazta_intro_seen") : null;
+    if (hasSeen) {
+      setVisible(false);
+      return;
+    }
+
+    // Snappy, non-blocking 850ms intro: cepat & tidak menunda LCP portofolio
     const timer = setTimeout(() => {
       setVisible(false);
-    }, 4000);
+      try {
+        sessionStorage.setItem("syazta_intro_seen", "true");
+      } catch {}
+    }, 850);
 
     return () => clearTimeout(timer);
   }, [shouldReduce]);
 
-  // Menggunakan nama panggilan "SYAZTA" agar fokus & kuat sebagai hook visual
   const displayName = "SYAZTA";
   const letters = displayName.split("");
 
@@ -34,7 +42,7 @@ export function Preloader() {
           initial={{ opacity: 1 }}
           exit={{
             y: "-100%",
-            transition: { duration: 1.25, ease: [0.77, 0, 0.175, 1] },
+            transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] },
           }}
           aria-hidden="true"
         >
@@ -42,12 +50,12 @@ export function Preloader() {
             {letters.map((char, index) => (
               <motion.span
                 key={index}
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.95,
-                  delay: 0.35 + index * 0.18,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.35,
+                  delay: 0.08 + index * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
               >
                 {char}
@@ -55,25 +63,25 @@ export function Preloader() {
             ))}
             <motion.span
               className="preloader-dot"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.35 + letters.length * 0.18 + 0.2, duration: 0.6 }}
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.45, duration: 0.25 }}
             />
           </div>
           <motion.p
             style={{
               color: "#999",
-              fontSize: 12,
-              letterSpacing: "0.26em",
-              marginTop: 22,
+              fontSize: 11,
+              letterSpacing: "0.22em",
+              marginTop: 14,
               textTransform: "uppercase",
               fontWeight: 500,
             }}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.85, duration: 0.75, ease: "easeOut" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.35 }}
           >
-            {siteContent.stageName} · MODEL PORTFOLIO
+            FREELANCE MODEL · PORTFOLIO
           </motion.p>
         </motion.div>
       )}
