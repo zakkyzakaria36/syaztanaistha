@@ -9,6 +9,11 @@ export type PhotoCredit = {
   stylist_url?: string;
 };
 
+export type FocalPoint = {
+  x: number; // percentage 0 - 100
+  y: number; // percentage 0 - 100
+};
+
 export type PortfolioImage = {
   id: string;
   title: string;
@@ -20,6 +25,12 @@ export type PortfolioImage = {
   credit?: PhotoCredit;
   published?: boolean;
   sortOrder?: number;
+  description?: string;
+  isFeatured?: boolean;
+  focalPoint?: FocalPoint;
+  orientation?: "portrait" | "landscape" | "square";
+  isCover?: boolean;
+  createdAt?: string;
 };
 
 export type ServiceItem = {

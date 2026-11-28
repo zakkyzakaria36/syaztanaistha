@@ -1,7 +1,7 @@
 import "server-only";
 
 import { fallbackImages } from "@/content";
-import { normalizeCredit } from "@/lib/utils";
+import { normalizeCredit, normalizeFocalPoint } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/server";
 import type { PortfolioImage, WorkCategory } from "@/types/portfolio";
 
@@ -15,6 +15,12 @@ type PhotoRow = {
   credit: unknown;
   sort_order: number;
   published: boolean;
+  description?: string;
+  is_featured?: boolean;
+  focal_point?: unknown;
+  orientation?: "portrait" | "landscape" | "square";
+  is_cover?: boolean;
+  created_at?: string;
 };
 
 export async function getPortfolioImages(): Promise<PortfolioImage[]> {
@@ -24,7 +30,7 @@ export async function getPortfolioImages(): Promise<PortfolioImage[]> {
   try {
     const { data, error } = await supabase
       .from("photos")
-      .select("id,title,category,alt_text,storage_path,aspect_ratio,credit,sort_order,published")
+      .select("*")
       .eq("published", true)
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false });
@@ -44,6 +50,12 @@ export async function getPortfolioImages(): Promise<PortfolioImage[]> {
         credit: normalizeCredit(row.credit),
         published: row.published,
         sortOrder: row.sort_order,
+        description: row.description || "",
+        isFeatured: Boolean(row.is_featured),
+        focalPoint: normalizeFocalPoint(row.focal_point),
+        orientation: row.orientation || "portrait",
+        isCover: Boolean(row.is_cover),
+        createdAt: row.created_at,
       };
     });
   } catch {

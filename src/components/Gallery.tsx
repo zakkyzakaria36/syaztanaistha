@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { siteContent } from "@/content";
 import type { PortfolioImage } from "@/types/portfolio";
@@ -54,46 +54,55 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
 
       <motion.div layout className="masonry-grid">
         <AnimatePresence>
-          {filtered.map((image, index) => (
-            <motion.div
-              layout
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.35, delay: (index % 4) * 0.04 }}
-              className="masonry-item"
-              key={image.id}
-            >
-              <button
-                className="work-card"
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Buka foto ${image.title}`}
+          {filtered.map((image, index) => {
+            const focalX = image.focalPoint?.x ?? 50;
+            const focalY = image.focalPoint?.y ?? 35;
+
+            return (
+              <motion.div
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.35, delay: (index % 4) * 0.04 }}
+                className="masonry-item"
+                key={image.id}
               >
-                <span className="work-image-frame" style={{ aspectRatio: image.aspectRatio || 0.8 }}>
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="(max-width: 768px) 48vw, (max-width: 1200px) 31vw, 24vw"
-                    className="work-image"
-                    placeholder="blur"
-                    blurDataURL={blurPlaceholder}
-                  />
-                  <span className="work-overlay">
-                    <span>{image.title}</span>
-                    <span className="work-open">
-                      <ArrowUpRight size={18} strokeWidth={2.5} />
+                <button
+                  className="work-card"
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Buka foto ${image.title}`}
+                >
+                  <span className="work-image-frame" style={{ aspectRatio: image.aspectRatio || 0.67 }}>
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(max-width: 768px) 48vw, (max-width: 1200px) 31vw, 24vw"
+                      className="work-image"
+                      style={{ objectPosition: `${focalX}% ${focalY}%` }}
+                      placeholder="blur"
+                      blurDataURL={blurPlaceholder}
+                    />
+                    <span className="work-overlay">
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                        {image.title}
+                        {image.isFeatured && <Sparkles size={13} color="var(--accent)" />}
+                      </span>
+                      <span className="work-open">
+                        <ArrowUpRight size={18} strokeWidth={2.5} />
+                      </span>
                     </span>
                   </span>
-                </span>
-                <span className="work-meta">
-                  <span>{image.title}</span>
-                  <span>{image.category}</span>
-                </span>
-              </button>
-            </motion.div>
-          ))}
+                  <span className="work-meta">
+                    <span>{image.title}</span>
+                    <span>{image.category}</span>
+                  </span>
+                </button>
+              </motion.div>
+            );
+          })}
         </AnimatePresence>
       </motion.div>
 

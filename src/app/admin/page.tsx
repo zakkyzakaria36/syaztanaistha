@@ -1,6 +1,6 @@
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { requirePortfolioAdmin } from "@/lib/admin";
-import { normalizeCredit } from "@/lib/utils";
+import { normalizeCredit, normalizeFocalPoint } from "@/lib/utils";
 import type { PortfolioImage, WorkCategory, Inquiry } from "@/types/portfolio";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export default async function AdminPage() {
       supabase.auth.getUser(),
       supabase
         .from("photos")
-        .select("id,title,category,alt_text,storage_path,aspect_ratio,credit,sort_order,published")
+        .select("*")
         .order("sort_order", { ascending: true })
         .order("created_at", { ascending: false }),
       supabase
@@ -50,8 +50,14 @@ export default async function AdminPage() {
       storagePath: row.storage_path,
       aspectRatio: Number(row.aspect_ratio) || 0.8,
       credit: normalizeCredit(row.credit),
-      published: row.published,
-      sortOrder: row.sort_order,
+      published: Boolean(row.published),
+      sortOrder: row.sort_order ?? 0,
+      description: row.description || "",
+      isFeatured: Boolean(row.is_featured),
+      focalPoint: normalizeFocalPoint(row.focal_point),
+      orientation: row.orientation || "portrait",
+      isCover: Boolean(row.is_cover),
+      createdAt: row.created_at,
     };
   });
 
@@ -69,7 +75,7 @@ export default async function AdminPage() {
 
   return (
     <AdminDashboard
-      initialPhotos={photos as any}
+      initialPhotos={photos}
       initialInquiries={inquiries}
       adminEmail={userData.user?.email ?? "Admin"}
     />

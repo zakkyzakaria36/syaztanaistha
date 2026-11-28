@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef } from "react";
-import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Sparkles, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { PortfolioImage } from "@/types/portfolio";
 import { safeExternalUrl } from "@/lib/utils";
@@ -132,8 +132,26 @@ export function Lightbox({
             <div>
               <p className="eyebrow">
                 {current.category} · {currentIndexFormatted} / {totalFormatted}
+                {current.isFeatured && (
+                  <span
+                    style={{
+                      marginLeft: 8,
+                      color: "var(--accent)",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                    }}
+                  >
+                    <Sparkles size={11} /> FEATURED
+                  </span>
+                )}
               </p>
               <h3>{current.title}</h3>
+              {current.description && (
+                <p style={{ color: "#aaa", fontSize: 13, marginTop: 4, maxWidth: 540 }}>
+                  {current.description}
+                </p>
+              )}
             </div>
 
             <div className="lightbox-credits">
